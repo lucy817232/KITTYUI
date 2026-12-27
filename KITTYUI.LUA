@@ -97,7 +97,7 @@ local statusLbl = Instance.new("TextLabel")
 statusLbl.Size = UDim2.new(0.86, 0, 0, 18)
 statusLbl.Position = UDim2.new(0.07, 0, 0, 84)
 statusLbl.BackgroundTransparency = 1
-statusLbl.Text = "Enter key to unlock & run FE 64-hat bypass"
+statusLbl.Text = "Enter key to unlock & run FE 21-hat bypass"
 statusLbl.TextColor3 = Color3.fromRGB(255, 255, 255)
 statusLbl.Font = Enum.Font.Gotham
 statusLbl.TextSize = 10
@@ -133,10 +133,10 @@ repeat task.wait(0.1) until keyVerified
 -- ==========================================
 -- KITTYUI BY LUCY_817232 (PART 3 / 13)
 -- ==========================================
-local MAX_HATS = 64
+local MAX_HATS = 21
 
 local settings = {
-    activeCount = 64,
+    activeCount = 21,
     speed = 3.00,
     radius = 6.00,
     height = 0.00,
@@ -153,7 +153,32 @@ local settings = {
     wordText = "KITTY"
 }
 
-local modes = {"DragonTail", "DomainSphere", "WordText", "Heart", "Ring", "Halo", "Wave", "Figure8", "BackWheel", "Tornado"}
+local modes = {
+    "DragonTail", "DomainSphere",
+    "WordText", "SolarSystem",
+    "Heart", "Ring",
+    "Halo", "Wave",
+    "Figure8", "BackWheel",
+    "TornadoCone", "TornadoWedge",
+    "TornadoCylinder", "TornadoHourglass"
+}
+
+local modeLabels = {
+    DragonTail = "DragonTail",
+    DomainSphere = "DomainSphere",
+    WordText = "WordText",
+    SolarSystem = "SolarSystem",
+    Heart = "Heart",
+    Ring = "Ring",
+    Halo = "Halo",
+    Wave = "Wave",
+    Figure8 = "Figure8",
+    BackWheel = "BackWheel",
+    TornadoCone = "Tornado: Cone",
+    TornadoWedge = "Tornado: Wedge",
+    TornadoCylinder = "Tornado: Cylinder",
+    TornadoHourglass = "Tornado: Hourglass"
+}
 
 local hats = {}
 local hatSet = {}
@@ -253,14 +278,19 @@ local function sendChatMsg(msg)
     end
 end
 
-local ghBatch = "-gh 2649326901, 2649326901, 2649326901, 2649326901, 2649326901, 2649326901, 2649326901, 2649326901, 2649326901, 2649326901, 2649326901, 2649326901, 2649326901, 2649326901, 2649326901, 2649326901"
+local ghBatch1 = "-gh 2649326901, 2649326901, 2649326901, 2649326901, 2649326901, 2649326901, 2649326901, 2649326901, 2649326901, 2649326901, 2649326901, 2649326901, 2649326901, 2649326901, 2649326901, 2649326901"
+local ghBatch2 = "-gh 2649326901, 2649326901, 2649326901, 2649326901, 2649326901"
 
 local function runFE64Spawn()
     task.spawn(function()
-        for i = 1, 4 do
-            if #hats >= MAX_HATS then break end
+        if #hats < MAX_HATS then
             refreshHats()
-            sendChatMsg(ghBatch)
+            sendChatMsg(ghBatch1)
+            task.wait(2.4)
+            refreshHats()
+        end
+        if #hats < MAX_HATS then
+            sendChatMsg(ghBatch2)
             task.wait(2.4)
             refreshHats()
         end
@@ -288,7 +318,7 @@ local STROKE_FONT = {
     N = {{-0.35,-0.5}, {-0.35,0.5}, {0.35,-0.5}, {0.35,0.5}},
     O = {{0,0.5}, {-0.35,0.3}, {-0.35,-0.3}, {0,-0.5}, {0.35,-0.3}, {0.35,0.3}, {0,0.5}},
     P = {{-0.35,-0.5}, {-0.35,0.5}, {0.2,0.5}, {0.35,0.25}, {0.2,0}, {-0.35,0}},
-    Q = {{0,0.5}, {-0.35,0.3}, {-0.35,-0.3}, {0,-0.5}, {0.35,-0.3}, {0.35,0.3}, {0,0.5}, {0.15,-0.25}, {0.4,-0.5}},
+    Q = {{0,0.5}, {-0.35,0.3}, {-0.35,-0.3}, {0,-0.5}, {0.35,-0.3}, {0.35,0.3}, {0,0.5}, {0.35,0.3}, {0.35,-0.3}, {0.15,-0.25}, {0.4,-0.5}},
     R = {{-0.35,-0.5}, {-0.35,0.5}, {0.2,0.5}, {0.35,0.25}, {0.2,0}, {-0.35,0}, {0,0}, {0.35,-0.5}},
     S = {{0.35,0.4}, {0,0.5}, {-0.35,0.3}, {0,0}, {0.35,-0.3}, {0,-0.5}, {-0.35,-0.4}},
     T = {{-0.38,0.5}, {0.38,0.5}, {0,0.5}, {0,-0.5}},
@@ -299,50 +329,6 @@ local STROKE_FONT = {
     Y = {{-0.35,0.5}, {0,0}, {0.35,0.5}, {0,0}, {0,-0.5}},
     Z = {{-0.35,0.5}, {0.35,0.5}, {-0.35,-0.5}, {0.35,-0.5}}
 }
--- ==========================================
--- KITTYUI BY LUCY_817232 (PART 5 / 13)
--- ==========================================
-STROKE_FONT["0"] = {{0,0.5}, {-0.35,0.3}, {-0.35,-0.3}, {0,-0.5}, {0.35,-0.3}, {0.35,0.3}, {0,0.5}}
-STROKE_FONT["1"] = {{-0.2,0.35}, {0,0.5}, {0,-0.5}}
-STROKE_FONT["2"] = {{-0.35,0.35}, {0,0.5}, {0.35,0.35}, {-0.35,-0.5}, {0.35,-0.5}}
-STROKE_FONT["3"] = {{-0.35,0.45}, {0.1,0.5}, {0.35,0.25}, {0,0}, {0.35,-0.25}, {0.1,-0.5}, {-0.35,-0.45}}
-STROKE_FONT["4"] = {{0.2,-0.5}, {0.2,0.5}, {-0.4,-0.1}, {0.4,-0.1}}
-STROKE_FONT["5"] = {{0.35,0.5}, {-0.35,0.5}, {-0.35,0.05}, {0.2,0.05}, {0.35,-0.25}, {0.1,-0.5}, {-0.35,-0.45}}
-STROKE_FONT["6"] = {{0.3,0.45}, {-0.1,0.5}, {-0.35,0.1}, {-0.35,-0.3}, {0,-0.5}, {0.35,-0.3}, {0.35,-0.05}, {-0.35,-0.05}}
-STROKE_FONT["7"] = {{-0.35,0.5}, {0.35,0.5}, {-0.15,-0.5}}
-STROKE_FONT["8"] = {{0,0}, {-0.3,0.25}, {0,0.5}, {0.3,0.25}, {-0.3,-0.25}, {0,-0.5}, {0.3,-0.25}, {0,0}}
-STROKE_FONT["9"] = {{0.35,0.05}, {-0.35,0.05}, {-0.35,0.3}, {0,0.5}, {0.35,0.3}, {0.35,-0.3}, {0,-0.5}, {-0.3,-0.45}}
-STROKE_FONT["!"] = {{0,0.5}, {0,-0.2}, {0,-0.45}, {0,-0.5}}
-STROKE_FONT["?"] = {{-0.3,0.35}, {0,0.5}, {0.3,0.35}, {0,0.05}, {0,-0.2}, {0,-0.45}, {0,-0.5}}
-STROKE_FONT["."] = {{-0.06,-0.42}, {0.06,-0.42}, {0.06,-0.5}, {-0.06,-0.5}, {-0.06,-0.42}}
-STROKE_FONT[","] = {{0.05,-0.3}, {-0.08,-0.5}}
-STROKE_FONT[":"] = {{0,0.25}, {0,0.15}, {0,-0.25}, {0,-0.35}}
-STROKE_FONT[";"] = {{0,0.25}, {0,0.15}, {0.05,-0.3}, {-0.08,-0.5}}
-STROKE_FONT["-"] = {{-0.35,0}, {0.35,0}}
-STROKE_FONT["_"] = {{-0.4,-0.5}, {0.4,-0.5}}
-STROKE_FONT["+"] = {{-0.35,0}, {0.35,0}, {0,0}, {0,0.35}, {0,-0.35}}
-STROKE_FONT["="] = {{-0.35,0.15}, {0.35,0.15}, {-0.35,-0.15}, {0.35,-0.15}}
-STROKE_FONT["*"] = {{-0.3,0.3}, {0.3,-0.3}, {0,0}, {-0.3,-0.3}, {0.3,0.3}, {0,0}, {0,0.35}, {0,-0.35}}
-STROKE_FONT["/"] = {{-0.35,-0.5}, {0.35,0.5}}
-STROKE_FONT["\\"] = {{-0.35,0.5}, {0.35,-0.5}}
-STROKE_FONT["%"] = {{-0.35,-0.5}, {0.35,0.5}, {-0.25,0.35}, {-0.35,0.25}, {-0.25,0.15}, {-0.15,0.25}, {0.25,-0.15}, {0.15,-0.25}, {0.25,-0.35}, {0.35,-0.25}}
-STROKE_FONT["^"] = {{-0.3,0.15}, {0,0.5}, {0.3,0.15}}
-STROKE_FONT["~"] = {{-0.4,0}, {-0.2,0.15}, {0.2,-0.15}, {0.4,0}}
-STROKE_FONT["("] = {{0.2,0.5}, {-0.1,0.25}, {-0.1,-0.25}, {0.2,-0.5}}
-STROKE_FONT[")"] = {{-0.2,0.5}, {0.1,0.25}, {0.1,-0.25}, {-0.2,-0.5}}
-STROKE_FONT["["] = {{0.2,0.5}, {-0.15,0.5}, {-0.15,-0.5}, {0.2,-0.5}}
-STROKE_FONT["]"] = {{-0.2,0.5}, {0.15,0.5}, {0.15,-0.5}, {-0.2,-0.5}}
-STROKE_FONT["{"] = {{0.2,0.5}, {0,0.4}, {0,0.1}, {-0.2,0}, {0,-0.1}, {0,-0.4}, {0.2,-0.5}}
-STROKE_FONT["}"] = {{-0.2,0.5}, {0,0.4}, {0,0.1}, {0.2,0}, {0,-0.1}, {0,-0.4}, {-0.2,-0.5}}
-STROKE_FONT["<"] = {{0.3,0.35}, {-0.3,0}, {0.3,-0.35}}
-STROKE_FONT[">"] = {{-0.3,0.35}, {0.3,0}, {-0.3,-0.35}}
-STROKE_FONT["'"] = {{0,0.5}, {0,0.2}}
-STROKE_FONT["\""] = {{-0.15,0.5}, {-0.15,0.25}, {0.15,0.5}, {0.15,0.25}}
-STROKE_FONT["|"] = {{0,0.5}, {0,-0.5}}
-STROKE_FONT["@"] = {{0.2,0.1}, {0,0.2}, {-0.2,0}, {0,-0.2}, {0.2,0}, {0.25,-0.2}, {0.4,0.1}, {0.25,0.45}, {-0.2,0.5}, {-0.4,0.2}, {-0.4,-0.25}, {-0.15,-0.5}, {0.3,-0.45}}
-STROKE_FONT["#"] = {{-0.2,0.5}, {-0.2,-0.5}, {0.2,0.5}, {0.2,-0.5}, {-0.4,0.18}, {0.4,0.18}, {-0.4,-0.18}, {0.4,-0.18}}
-STROKE_FONT["$"] = {{0.35,0.35}, {0,0.45}, {-0.35,0.25}, {0,0}, {0.35,-0.25}, {0,-0.45}, {-0.35,-0.35}, {0,-0.5}, {0,0.5}}
-STROKE_FONT["&"] = {{0.4,-0.5}, {-0.3,0.25}, {-0.1,0.5}, {0.15,0.35}, {-0.35,-0.2}, {-0.15,-0.5}, {0.2,-0.35}, {0.4,0}}
 -- ==========================================
 -- KITTYUI BY LUCY_817232 (PART 6 / 13)
 -- ==========================================
@@ -612,13 +598,14 @@ local function makeSlider(xPos, yPos, widthScale, labelPrefix, minVal, maxVal, d
 -- KITTYUI BY LUCY_817232 (PART 9 / 13)
 -- ==========================================
     local track = Instance.new("TextButton")
-    track.Size = UDim2.new(1, -23, 0, 11)
-    track.Position = UDim2.new(0, 0, 0, 16)
+    track.Size = UDim2.new(1, -23, 0, 14)
+    track.Position = UDim2.new(0, 0, 0, 15)
     track.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
     track.BackgroundTransparency = 0.65
     track.BorderSizePixel = 0
     track.Text = ""
     track.AutoButtonColor = false
+    track.Active = true
     track.Parent = holder
     addCorner(track, 6)
     addStroke(track, Color3.fromRGB(255, 255, 255), 1, 0.3)
@@ -631,18 +618,18 @@ local function makeSlider(xPos, yPos, widthScale, labelPrefix, minVal, maxVal, d
     addCorner(fill, 6)
 
     local knob = Instance.new("Frame")
-    knob.Size = UDim2.new(0, 10, 0, 15)
+    knob.Size = UDim2.new(0, 12, 0, 16)
     knob.AnchorPoint = Vector2.new(0.5, 0.5)
     knob.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
     knob.BorderSizePixel = 0
     knob.Parent = track
-    addCorner(knob, 5)
+    addCorner(knob, 6)
     addStroke(knob, Color3.fromRGB(120, 120, 140), 1, 0.2)
 
     local function setValue(newVal)
         local snapped = math.floor((newVal / stepSize) + 0.5) * stepSize
         local clamped = math.clamp(snapped, minVal, maxVal)
-        local ratio = (clamped - minVal) / (maxVal - minVal)
+        local ratio = (clamped - minVal) / math.max(0.0001, (maxVal - minVal))
         fill.Size = UDim2.new(ratio, 0, 1, 0)
         knob.Position = UDim2.new(ratio, 0, 0.5, 0)
         if isInt then
@@ -664,7 +651,8 @@ local function makeSlider(xPos, yPos, widthScale, labelPrefix, minVal, maxVal, d
     end)
 
     local function updateFromInput(inputPos)
-        local relX = math.clamp((inputPos.X - track.AbsolutePosition.X) / track.AbsoluteSize.X, 0, 1)
+        local trackWidth = math.max(1, track.AbsoluteSize.X)
+        local relX = math.clamp((inputPos.X - track.AbsolutePosition.X) / trackWidth, 0, 1)
         local rawVal = minVal + (relX * (maxVal - minVal))
         setValue(rawVal)
     end
@@ -672,6 +660,13 @@ local function makeSlider(xPos, yPos, widthScale, labelPrefix, minVal, maxVal, d
     track.InputBegan:Connect(function(input)
         if input.UserInputType == Enum.UserInputType.Touch or input.UserInputType == Enum.UserInputType.MouseButton1 then
             activeSlider = updateFromInput
+            popupFrame.Draggable = false
+            updateFromInput(input.Position)
+        end
+    end)
+
+    track.InputChanged:Connect(function(input)
+        if activeSlider == updateFromInput and (input.UserInputType == Enum.UserInputType.Touch or input.UserInputType == Enum.UserInputType.MouseMovement) then
             updateFromInput(input.Position)
         end
     end)
@@ -692,21 +687,22 @@ end)
 UserInputService.InputEnded:Connect(function(input)
     if input.UserInputType == Enum.UserInputType.Touch or input.UserInputType == Enum.UserInputType.MouseButton1 then
         activeSlider = nil
+        popupFrame.Draggable = true
     end
 end)
 
-makeSlider(0.03, 4, 0.94, "Active Hats (Unused = Backpack / Planetal)", 1, 64, settings.activeCount, 1, true, function(v)
+makeSlider(0.03, 4, 0.94, "Active Hats (Unused = Backpack / Planetal)", 1, 21, settings.activeCount, 1, true, function(v)
     settings.activeCount = v
 end)
 
-makeSlider(0.03, 38, 0.45, "Orbit/Draw Speed", 0, 15, settings.speed, 0.25, false, function(v) settings.speed = v end)
-makeSlider(0.52, 38, 0.45, "Tail/Size", 0, 20, settings.radius, 0.25, false, function(v) settings.radius = v end)
+makeSlider(0.03, 38, 0.45, "Orbit/Draw Speed", 0, 50, settings.speed, 0.25, false, function(v) settings.speed = v end)
+makeSlider(0.52, 38, 0.45, "Tail/Size", 0, 50, settings.radius, 0.25, false, function(v) settings.radius = v end)
 
-makeSlider(0.03, 72, 0.45, "Base Height", -5, 10, settings.height, 0.25, false, function(v) settings.height = v end)
-makeSlider(0.52, 72, 0.45, "Angle/Lift", -90, 90, settings.angle, 0.25, false, function(v) settings.angle = v end)
+makeSlider(0.03, 72, 0.45, "Base Height", -50, 50, settings.height, 0.25, false, function(v) settings.height = v end)
+makeSlider(0.52, 72, 0.45, "Angle/Lift", -50, 50, settings.angle, 0.25, false, function(v) settings.angle = v end)
 
-makeSlider(0.03, 106, 0.45, "Up/Down Range", 0, 8, settings.bobHeight, 0.25, false, function(v) settings.bobHeight = v end)
-makeSlider(0.52, 106, 0.45, "Up/Down Speed", 0, 15, settings.bobSpeed, 0.25, false, function(v) settings.bobSpeed = v end)
+makeSlider(0.03, 106, 0.45, "Up/Down Range", 0, 50, settings.bobHeight, 0.25, false, function(v) settings.bobHeight = v end)
+makeSlider(0.52, 106, 0.45, "Up/Down Speed", 0, 50, settings.bobSpeed, 0.25, false, function(v) settings.bobSpeed = v end)
 -- ==========================================
 -- KITTYUI BY LUCY_817232 (PART 10 / 13)
 -- ==========================================
@@ -746,7 +742,7 @@ makeWhiteBtn(mainPage, 0.50, 146, 0.22, 26, "Spin: [✓]", function(b)
     b.BackgroundTransparency = settings.spinSelf and 0.3 or 0.65
 end)
 
-refreshBtn = makeWhiteBtn(mainPage, 0.735, 146, 0.235, 26, "Refresh (0/64)", function()
+refreshBtn = makeWhiteBtn(mainPage, 0.735, 146, 0.235, 26, "Refresh (0/21)", function()
     refreshHats()
 end)
 
@@ -756,14 +752,15 @@ local stopBtn
 local function updateModeCheckboxes()
     for name, btn in pairs(modeButtons) do
         local isSelected = (not settings.stopped) and (settings.mode == name)
-        btn.Text = string.format("%s: [%s]", name, isSelected and "✓" or " ")
+        local display = modeLabels[name] or name
+        btn.Text = string.format("%s: [%s]", display, isSelected and "✓" or " ")
         btn.BackgroundTransparency = isSelected and 0.25 or 0.68
     end
 end
 
 local wordBox = Instance.new("TextBox")
-wordBox.Size = UDim2.new(0.64, 0, 0, 26)
-wordBox.Position = UDim2.new(0.03, 0, 0, 6)
+wordBox.Size = UDim2.new(0.64, 0, 0, 25)
+wordBox.Position = UDim2.new(0.03, 0, 0, 5)
 wordBox.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 wordBox.BackgroundTransparency = 0.45
 wordBox.PlaceholderText = "Type word..."
@@ -778,7 +775,7 @@ addCorner(wordBox, 6)
 addStroke(wordBox, Color3.fromRGB(255, 255, 255), 1, 0.2)
 addTextShadow(wordBox)
 
-makeWhiteBtn(shapesPage, 0.69, 6, 0.28, 26, "Draw Word [✓]", function()
+makeWhiteBtn(shapesPage, 0.69, 5, 0.28, 25, "Draw Word [✓]", function()
     settings.wordText = wordBox.Text
     rebuildWordStrokes()
     settings.mode = "WordText"
@@ -792,13 +789,24 @@ makeWhiteBtn(shapesPage, 0.69, 6, 0.28, 26, "Draw Word [✓]", function()
     updateModeCheckboxes()
 end)
 
+local modeScroll = Instance.new("ScrollingFrame")
+modeScroll.Size = UDim2.new(0.94, 0, 1, -37)
+modeScroll.Position = UDim2.new(0.03, 0, 0, 34)
+modeScroll.BackgroundTransparency = 1
+modeScroll.BorderSizePixel = 0
+modeScroll.ScrollBarThickness = 3
+modeScroll.ScrollBarImageColor3 = Color3.fromRGB(255, 255, 255)
+modeScroll.CanvasSize = UDim2.new(0, 0, 0, math.ceil(#modes / 2) * 28)
+modeScroll.Parent = shapesPage
+
 for idx, modeName in ipairs(modes) do
     local col = (idx - 1) % 2
     local row = math.floor((idx - 1) / 2)
-    local xPos = 0.03 + (col * 0.48)
-    local yPos = 38 + (row * 29)
+    local xPos = col * 0.505
+    local yPos = row * 28
+    local display = modeLabels[modeName] or modeName
 
-    local mBtn = makeWhiteBtn(shapesPage, xPos, yPos, 0.46, 25, modeName .. ": [ ]", function()
+    local mBtn = makeWhiteBtn(modeScroll, xPos, yPos, 0.485, 24, display .. ": [ ]", function()
         settings.mode = modeName
         if modeName == "DragonTail" then
             resetTailChain()
@@ -823,6 +831,32 @@ end
 local miscPage = pages["Miscellaneous"]
 local backpackBtn, planetalBtn
 
+local savedClothes = {}
+local nakedEnabled = false
+
+local function toggleNakedMode(enabled)
+    nakedEnabled = enabled
+    if not char then return end
+    if enabled then
+        savedClothes = {}
+        for _, item in ipairs(char:GetChildren()) do
+            if item:IsA("Shirt") or item:IsA("Pants") or item:IsA("ShirtGraphic") then
+                table.insert(savedClothes, item)
+                item.Parent = nil
+            end
+        end
+    else
+        for _, item in ipairs(savedClothes) do
+            if item then
+                pcall(function()
+                    item.Parent = char
+                end)
+            end
+        end
+        savedClothes = {}
+    end
+end
+
 local function updateUnusedModeButtons()
     if backpackBtn and planetalBtn then
         local isPack = (settings.unusedMode == "Backpack")
@@ -834,17 +868,17 @@ local function updateUnusedModeButtons()
     end
 end
 
-backpackBtn = makeWhiteBtn(miscPage, 0.05, 6, 0.435, 28, "Unused: Backpack [✓]", function()
+backpackBtn = makeWhiteBtn(miscPage, 0.05, 6, 0.435, 26, "Unused: Backpack [✓]", function()
     settings.unusedMode = "Backpack"
     updateUnusedModeButtons()
 end)
 
-planetalBtn = makeWhiteBtn(miscPage, 0.515, 6, 0.435, 28, "Unused: Planetal [ ]", function()
+planetalBtn = makeWhiteBtn(miscPage, 0.515, 6, 0.435, 26, "Unused: Planetal [ ]", function()
     settings.unusedMode = "Planetal"
     updateUnusedModeButtons()
 end)
 
-makeWhiteBtn(miscPage, 0.05, 40, 0.435, 28, "FE Bypass: [✓]", function(b)
+makeWhiteBtn(miscPage, 0.05, 38, 0.435, 26, "FE Bypass: [✓]", function(b)
     settings.feBypass = not settings.feBypass
     b.Text = settings.feBypass and "FE Bypass: [✓]" or "FE Bypass: [ ]"
     b.BackgroundTransparency = settings.feBypass and 0.25 or 0.68
@@ -853,11 +887,17 @@ makeWhiteBtn(miscPage, 0.05, 40, 0.435, 28, "FE Bypass: [✓]", function(b)
     end
 end)
 
-makeWhiteBtn(miscPage, 0.515, 40, 0.435, 28, "Bypass + Spawn 64", function()
+makeWhiteBtn(miscPage, 0.515, 38, 0.435, 26, "Bypass + Spawn 21", function()
     runFE64Spawn()
 end)
 
-stopBtn = makeWhiteBtn(miscPage, 0.05, 74, 0.90, 32, "Stop All & Collapse Back: [ ]", function(b)
+makeWhiteBtn(miscPage, 0.05, 70, 0.90, 26, "Naked Mode: [ ]", function(b)
+    toggleNakedMode(not nakedEnabled)
+    b.Text = nakedEnabled and "Naked Mode: [✓]" or "Naked Mode: [ ]"
+    b.BackgroundTransparency = nakedEnabled and 0.25 or 0.68
+end)
+
+stopBtn = makeWhiteBtn(miscPage, 0.05, 102, 0.90, 28, "Stop All & Collapse Back: [ ]", function(b)
     settings.stopped = not settings.stopped
     if settings.stopped then
         b.Text = "Stop All & Collapse Back: [✓]"
@@ -871,13 +911,13 @@ stopBtn = makeWhiteBtn(miscPage, 0.05, 74, 0.90, 32, "Stop All & Collapse Back: 
 end)
 
 local miscInfo = Instance.new("TextLabel")
-miscInfo.Size = UDim2.new(0.90, 0, 0, 56)
-miscInfo.Position = UDim2.new(0.05, 0, 0, 112)
+miscInfo.Size = UDim2.new(0.90, 0, 0, 44)
+miscInfo.Position = UDim2.new(0.05, 0, 0, 136)
 miscInfo.BackgroundTransparency = 1
-miscInfo.Text = "FE Bypass unparents accessory wrappers into Workspace so the server cap doesn't block all 64 real hats. Tap Bypass + Spawn 64 if any batch was rate-limited."
+miscInfo.Text = "FE Bypass moves accessory wrappers to Workspace so all 21 hats stay active. Naked Mode removes your Shirt, Pants, and T-Shirt textures."
 miscInfo.TextColor3 = Color3.fromRGB(255, 255, 255)
 miscInfo.Font = Enum.Font.Gotham
-miscInfo.TextSize = 10
+miscInfo.TextSize = 9.5
 miscInfo.TextWrapped = true
 miscInfo.TextYAlignment = Enum.TextYAlignment.Top
 miscInfo.Parent = miscPage
@@ -1043,10 +1083,12 @@ connection = RunService.Heartbeat:Connect(function(dt)
 
                     local stroke = letterStrokes[letterIdx] or letterStrokes[1]
                     local baseT = (hatsForThisLetter > 1) and (indexInLetter / (hatsForThisLetter - 1)) or 0.5
-                    local tNorm = (settings.speed > 0) and ((baseT + drawTimer) % 1) or baseT
+                    local rawT = (settings.speed > 0) and (baseT + drawTimer) or baseT
+                    local tNorm = (settings.speed > 0) and (1 - math.abs((rawT % 2) - 1)) or baseT
                     local pt, dir = sampleStroke(stroke, tNorm)
 
-                    local letterScaleX = math.max(1.2, settings.radius * 0.45)
+                    local wordAutoScale = (numLetters > 5) and math.clamp(5 / numLetters, 0.35, 1) or 1
+                    local letterScaleX = math.max(0.55, settings.radius * 0.45 * wordAutoScale)
                     local letterScaleY = letterScaleX * 1.45
                     localPos = Vector3.new(pt.X * letterScaleX, (pt.Y * letterScaleY) + 3.8 + (letterScaleY * 0.4) + verticalBob, 0)
 
@@ -1067,42 +1109,62 @@ connection = RunService.Heartbeat:Connect(function(dt)
                     localPos = Vector3.new(hx, hy + 2.5 + verticalBob, 2.2)
                 elseif settings.mode == "Ring" then
                     localPos = Vector3.new(math.cos(offset) * settings.radius, verticalBob, math.sin(offset) * settings.radius)
-elseif settings.mode == "Halo" then
-localPos = Vector3.new(math.cos(offset) * (settings.radius * 0.5), 2.5 + verticalBob, math.sin(offset) * (settings.radius * 0.5))
-elseif settings.mode == "Wave" then
-localPos = Vector3.new(math.cos(offset) * settings.radius, math.sin(offset * 2) * 1.5 + verticalBob, math.sin(offset) * settings.radius)
-elseif settings.mode == "Figure8" then
-localPos = Vector3.new(math.sin(offset) * settings.radius, verticalBob, math.sin(offset * 2) * (settings.radius * 0.6))
-elseif settings.mode == "BackWheel" then
-localPos = Vector3.new(math.cos(offset) * settings.radius, math.sin(offset) * settings.radius + verticalBob, 2.2)
-elseif settings.mode == "Tornado" then
-local tier = (i / count)
-local r = (settings.radius * 0.3) + (tier * settings.radius)
-localPos = Vector3.new(math.cos(offset * 1.5) * r, (tier * 4) + verticalBob, math.sin(offset * 1.5) * r)
-end
-        local rotatedPos = (tiltCF * localPos) + Vector3.new(0, settings.height, 0)
-        local worldPos
-        if settings.mode == "Heart" or settings.mode == "BackWheel" or settings.mode == "WordText" then
-            worldPos = hrp.CFrame:PointToWorldSpace(rotatedPos)
-        else
-            worldPos = hrp.Position + rotatedPos
+                elseif settings.mode == "Halo" then
+                    localPos = Vector3.new(math.cos(offset) * (settings.radius * 0.5), 2.5 + verticalBob, math.sin(offset) * (settings.radius * 0.5))
+                elseif settings.mode == "Wave" then
+                    localPos = Vector3.new(math.cos(offset) * settings.radius, math.sin(offset * 2) * 1.5 + verticalBob, math.sin(offset) * settings.radius)
+                elseif settings.mode == "Figure8" then
+                    localPos = Vector3.new(math.sin(offset) * settings.radius, verticalBob, math.sin(offset * 2) * (settings.radius * 0.6))
+                elseif settings.mode == "BackWheel" then
+                    localPos = Vector3.new(math.cos(offset) * settings.radius, math.sin(offset) * settings.radius + verticalBob, 2.2)
+                elseif string.sub(settings.mode, 1, 7) == "Tornado" then
+                    local tier = (i - 1) / math.max(1, count - 1)
+                    local maxR = math.max(1.2, settings.radius * 0.65)
+                    local r
+                    if settings.mode == "TornadoWedge" then
+                        r = 0.6 + (tier ^ 1.8) * maxR
+                    elseif settings.mode == "TornadoCylinder" then
+                        r = maxR * 0.55
+                    elseif settings.mode == "TornadoHourglass" then
+                        r = 0.7 + (math.abs(tier - 0.5) * 2) * maxR
+                    else
+                        r = 0.8 + (tier * maxR)
+                    end
+                    local spinTheta = (angle * 2.2) + (tier * math.pi * 6)
+                    local vortexHeight = -1.5 + (tier * math.max(5.5, settings.radius * 1.35))
+                    localPos = Vector3.new(math.cos(spinTheta) * r, vortexHeight + verticalBob, math.sin(spinTheta) * r)
+                elseif settings.mode == "SolarSystem" then
+                    local layerStep = math.max(0.65, settings.radius * 0.18)
+                    local orbitR = 2.4 + ((i - 1) * layerStep)
+                    local planetSpeed = 1.6 / math.sqrt(i)
+                    local planetTheta = (angle * planetSpeed) + (i * 1.35)
+                    local inclination = math.sin(planetTheta) * math.min(1.5, (i * 0.08))
+                    localPos = Vector3.new(math.cos(planetTheta) * orbitR, inclination + verticalBob, math.sin(planetTheta) * orbitR)
+                end
+
+                local rotatedPos = (tiltCF * localPos) + Vector3.new(0, settings.height, 0)
+                local worldPos
+                if settings.mode == "Heart" or settings.mode == "BackWheel" or settings.mode == "WordText" then
+                    worldPos = hrp.CFrame:PointToWorldSpace(rotatedPos)
+                else
+                    worldPos = hrp.Position + rotatedPos
+                end
+
+                local targetCF
+                if settings.mode == "WordText" then
+                    local dynamicRot = CFrame.Angles(0, 0, strokeAngle)
+                    targetCF = CFrame.new(worldPos) * hrp.CFrame.Rotation * tiltCF * dynamicRot
+                else
+                    local rot = settings.spinSelf and CFrame.Angles(0, offset * 2, 0) or CFrame.Angles(0, 0, 0)
+                    targetCF = CFrame.new(worldPos) * tiltCF * rot
+                end
+
+                smoothCFrames[handle] = targetCF
+                handle.CFrame = targetCF
+
+                handle.Velocity = Vector3.new(0, 25.1, 0)
+                handle.RotVelocity = Vector3.zero
+            end
         end
-
-        local targetCF
-        if settings.mode == "WordText" then
-            local dynamicRot = CFrame.Angles(0, 0, strokeAngle)
-            targetCF = CFrame.new(worldPos) * hrp.CFrame.Rotation * tiltCF * dynamicRot
-        else
-            local rot = settings.spinSelf and CFrame.Angles(0, offset * 2, 0) or CFrame.Angles(0, 0, 0)
-            targetCF = CFrame.new(worldPos) * tiltCF * rot
-        end
-
-        smoothCFrames[handle] = targetCF
-        handle.CFrame = targetCF
-
-        handle.Velocity = Vector3.new(0, 25.1, 0)
-        handle.RotVelocity = Vector3.zero
     end
-end
-end
 end)
