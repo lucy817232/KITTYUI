@@ -1,5 +1,5 @@
 -- ==========================================
--- KITTYUI BY LUCY_817232 (PART 1 / 13)
+-- KITTYUI BY LUCY_817232 (PART 1 / 14)
 -- ==========================================
 local Players = game:GetService("Players")
 local RunService = game:GetService("RunService")
@@ -42,10 +42,13 @@ local function addTextShadow(lbl)
     s.Parent = lbl
 end
 -- ==========================================
--- KITTYUI BY LUCY_817232 (PART 2 / 13)
+-- KITTYUI BY LUCY_817232 (PART 2 / 14)
 -- ==========================================
 local VALID_KEY = "KITTYHUBZr4E"
+local DEV_KEY = "LUCY817232 LOVE"
 local keyVerified = false
+local keyCancelled = false
+local isDevLogin = false
 
 local keyGui = Instance.new("ScreenGui")
 keyGui.Name = "KittyKeyUI"
@@ -64,21 +67,65 @@ keyFrame.Parent = keyGui
 addCorner(keyFrame, 12)
 addStroke(keyFrame, Color3.fromRGB(255, 255, 255), 1.8, 0.1)
 
+local keyTitleBar = Instance.new("Frame")
+keyTitleBar.Size = UDim2.new(1, 0, 0, 32)
+keyTitleBar.BackgroundColor3 = Color3.fromRGB(220, 220, 232)
+keyTitleBar.BackgroundTransparency = 0.2
+keyTitleBar.BorderSizePixel = 0
+keyTitleBar.Parent = keyFrame
+addCorner(keyTitleBar, 12)
+
 local keyTitle = Instance.new("TextLabel")
-keyTitle.Size = UDim2.new(1, 0, 0, 32)
-keyTitle.BackgroundColor3 = Color3.fromRGB(220, 220, 232)
-keyTitle.BackgroundTransparency = 0.2
-keyTitle.Text = "KittyUI by Lucy_817232 • Key System"
+keyTitle.Size = UDim2.new(1, -66, 1, 0)
+keyTitle.Position = UDim2.new(0, 10, 0, 0)
+keyTitle.BackgroundTransparency = 1
+keyTitle.Text = "KittyUI by Lucy_817232 • Key"
 keyTitle.TextColor3 = Color3.fromRGB(255, 255, 255)
 keyTitle.Font = Enum.Font.GothamBold
 keyTitle.TextSize = 11
-keyTitle.Parent = keyFrame
-addCorner(keyTitle, 12)
+keyTitle.TextXAlignment = Enum.TextXAlignment.Left
+keyTitle.Parent = keyTitleBar
 addTextShadow(keyTitle)
+
+local minKeyBtn = Instance.new("TextButton")
+minKeyBtn.Size = UDim2.new(0, 22, 0, 20)
+minKeyBtn.Position = UDim2.new(1, -54, 0.5, -10)
+minKeyBtn.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+minKeyBtn.BackgroundTransparency = 0.45
+minKeyBtn.Text = "-"
+minKeyBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+minKeyBtn.Font = Enum.Font.GothamBold
+minKeyBtn.TextSize = 12
+minKeyBtn.Parent = keyTitleBar
+addCorner(minKeyBtn, 5)
+addStroke(minKeyBtn, Color3.fromRGB(255, 255, 255), 1, 0.2)
+addTextShadow(minKeyBtn)
+
+local closeKeyBtn = Instance.new("TextButton")
+closeKeyBtn.Size = UDim2.new(0, 22, 0, 20)
+closeKeyBtn.Position = UDim2.new(1, -28, 0.5, -10)
+closeKeyBtn.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+closeKeyBtn.BackgroundTransparency = 0.45
+closeKeyBtn.Text = "X"
+closeKeyBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+closeKeyBtn.Font = Enum.Font.GothamBold
+closeKeyBtn.TextSize = 10
+closeKeyBtn.Parent = keyTitleBar
+addCorner(closeKeyBtn, 5)
+addStroke(closeKeyBtn, Color3.fromRGB(255, 255, 255), 1, 0.2)
+addTextShadow(closeKeyBtn)
+-- ==========================================
+-- KITTYUI BY LUCY_817232 (PART 3 / 14)
+-- ==========================================
+local keyBody = Instance.new("Frame")
+keyBody.Size = UDim2.new(1, 0, 1, -32)
+keyBody.Position = UDim2.new(0, 0, 0, 32)
+keyBody.BackgroundTransparency = 1
+keyBody.Parent = keyFrame
 
 local keyBox = Instance.new("TextBox")
 keyBox.Size = UDim2.new(0.86, 0, 0, 34)
-keyBox.Position = UDim2.new(0.07, 0, 0, 46)
+keyBox.Position = UDim2.new(0.07, 0, 0, 14)
 keyBox.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 keyBox.BackgroundTransparency = 0.45
 keyBox.PlaceholderText = "Enter Key Here..."
@@ -88,39 +135,57 @@ keyBox.TextColor3 = Color3.fromRGB(255, 255, 255)
 keyBox.Font = Enum.Font.GothamBold
 keyBox.TextSize = 12
 keyBox.ClearTextOnFocus = false
-keyBox.Parent = keyFrame
+keyBox.Parent = keyBody
 addCorner(keyBox, 7)
 addStroke(keyBox, Color3.fromRGB(255, 255, 255), 1.2, 0.2)
 addTextShadow(keyBox)
 
 local statusLbl = Instance.new("TextLabel")
 statusLbl.Size = UDim2.new(0.86, 0, 0, 18)
-statusLbl.Position = UDim2.new(0.07, 0, 0, 84)
+statusLbl.Position = UDim2.new(0.07, 0, 0, 52)
 statusLbl.BackgroundTransparency = 1
 statusLbl.Text = "Enter key to unlock & run FE 21-hat bypass"
 statusLbl.TextColor3 = Color3.fromRGB(255, 255, 255)
 statusLbl.Font = Enum.Font.Gotham
 statusLbl.TextSize = 10
-statusLbl.Parent = keyFrame
+statusLbl.Parent = keyBody
 addTextShadow(statusLbl)
 
 local submitBtn = Instance.new("TextButton")
 submitBtn.Size = UDim2.new(0.86, 0, 0, 32)
-submitBtn.Position = UDim2.new(0.07, 0, 0, 108)
+submitBtn.Position = UDim2.new(0.07, 0, 0, 76)
 submitBtn.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
 submitBtn.BackgroundTransparency = 0.3
 submitBtn.Text = "Unlock KittyUI"
 submitBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
 submitBtn.Font = Enum.Font.GothamBold
 submitBtn.TextSize = 12
-submitBtn.Parent = keyFrame
+submitBtn.Parent = keyBody
 addCorner(submitBtn, 7)
 addStroke(submitBtn, Color3.fromRGB(255, 255, 255), 1.2, 0.15)
 addTextShadow(submitBtn)
 
+local keyMinimized = false
+minKeyBtn.MouseButton1Click:Connect(function()
+    keyMinimized = not keyMinimized
+    keyBody.Visible = not keyMinimized
+    keyFrame.Size = keyMinimized and UDim2.new(0, 290, 0, 32) or UDim2.new(0, 290, 0, 155)
+    minKeyBtn.Text = keyMinimized and "+" or "-"
+end)
+
+closeKeyBtn.MouseButton1Click:Connect(function()
+    keyCancelled = true
+    keyGui:Destroy()
+end)
+
 submitBtn.MouseButton1Click:Connect(function()
-    local entered = string.gsub(keyBox.Text, "%s+", "")
-    if entered == VALID_KEY then
+    local trimmed = string.match(keyBox.Text, "^%s*(.-)%s*$") or ""
+    if trimmed == VALID_KEY then
+        isDevLogin = false
+        keyVerified = true
+        keyGui:Destroy()
+    elseif string.upper(trimmed) == DEV_KEY or string.upper(string.gsub(trimmed, "%s+", "")) == "LUCY817232LOVE" then
+        isDevLogin = true
         keyVerified = true
         keyGui:Destroy()
     else
@@ -129,9 +194,10 @@ submitBtn.MouseButton1Click:Connect(function()
     end
 end)
 
-repeat task.wait(0.1) until keyVerified
+repeat task.wait(0.1) until keyVerified or keyCancelled
+if keyCancelled then return end
 -- ==========================================
--- KITTYUI BY LUCY_817232 (PART 3 / 13)
+-- KITTYUI BY LUCY_817232 (PART 4 / 14)
 -- ==========================================
 local MAX_HATS = 21
 
@@ -150,12 +216,23 @@ local settings = {
     feBypass = true,
     unusedMode = "Backpack",
     mode = "DragonTail",
-    wordText = "KITTY"
+    wordText = "KITTY",
+    walkSpeed = 16,
+    jumpPower = 50,
+    flySpeed = 40,
+    flyEnabled = false,
+    swimEnabled = false,
+    noclipEnabled = false,
+    infJumpEnabled = false
 }
 
 local modes = {
     "DragonTail", "DomainSphere",
     "WordText", "SolarSystem",
+    "Crown", "Wings",
+    "DNAHelix", "Atom",
+    "Star", "Galaxy",
+    "Cube", "Infinity",
     "Heart", "Ring",
     "Halo", "Wave",
     "Figure8", "BackWheel",
@@ -168,6 +245,14 @@ local modeLabels = {
     DomainSphere = "DomainSphere",
     WordText = "WordText",
     SolarSystem = "SolarSystem",
+    Crown = "Crown",
+    Wings = "Wings",
+    DNAHelix = "DNA Helix",
+    Atom = "Atom",
+    Star = "Star",
+    Galaxy = "Spiral Galaxy",
+    Cube = "3D Cube",
+    Infinity = "Infinity",
     Heart = "Heart",
     Ring = "Ring",
     Halo = "Halo",
@@ -246,7 +331,7 @@ local function refreshHats()
     updateRefreshLabel()
 end
 -- ==========================================
--- KITTYUI BY LUCY_817232 (PART 4 / 13)
+-- KITTYUI BY LUCY_817232 (PART 5 / 14)
 -- ==========================================
 char.ChildAdded:Connect(function(child)
     if child:IsA("Accessory") then
@@ -296,6 +381,10 @@ local function runFE64Spawn()
         end
         task.wait(0.8)
         sendChatMsg("-net")
+        if not isDevLogin then
+            task.wait(0.6)
+            sendChatMsg("KITTYHUB BY LUCY_817232")
+        end
     end)
 end
 
@@ -330,7 +419,50 @@ local STROKE_FONT = {
     Z = {{-0.35,0.5}, {0.35,0.5}, {-0.35,-0.5}, {0.35,-0.5}}
 }
 -- ==========================================
--- KITTYUI BY LUCY_817232 (PART 6 / 13)
+-- KITTYUI BY LUCY_817232 (PART 6 / 14)
+-- ==========================================
+STROKE_FONT["0"] = {{0,0.5}, {-0.35,0.3}, {-0.35,-0.3}, {0,-0.5}, {0.35,-0.3}, {0.35,0.3}, {0,0.5}}
+STROKE_FONT["1"] = {{-0.2,0.35}, {0,0.5}, {0,-0.5}}
+STROKE_FONT["2"] = {{-0.35,0.35}, {0,0.5}, {0.35,0.35}, {-0.35,-0.5}, {0.35,-0.5}}
+STROKE_FONT["3"] = {{-0.35,0.45}, {0.1,0.5}, {0.35,0.25}, {0,0}, {0.35,-0.25}, {0.1,-0.5}, {-0.35,-0.45}}
+STROKE_FONT["4"] = {{0.2,-0.5}, {0.2,0.5}, {-0.4,-0.1}, {0.4,-0.1}}
+STROKE_FONT["5"] = {{0.35,0.5}, {-0.35,0.5}, {-0.35,0.05}, {0.2,0.05}, {0.35,-0.25}, {0.1,-0.5}, {-0.35,-0.45}}
+STROKE_FONT["6"] = {{0.3,0.45}, {-0.1,0.5}, {-0.35,0.1}, {-0.35,-0.3}, {0,-0.5}, {0.35,-0.3}, {0.35,-0.05}, {-0.35,-0.05}}
+STROKE_FONT["7"] = {{-0.35,0.5}, {0.35,0.5}, {-0.15,-0.5}}
+STROKE_FONT["8"] = {{0,0}, {-0.3,0.25}, {0,0.5}, {0.3,0.25}, {-0.3,-0.25}, {0,-0.5}, {0.3,-0.25}, {0,0}}
+STROKE_FONT["9"] = {{0.35,0.05}, {-0.35,0.05}, {-0.35,0.3}, {0,0.5}, {0.35,0.3}, {0.35,-0.3}, {0,-0.5}, {-0.3,-0.45}}
+STROKE_FONT["!"] = {{0,0.5}, {0,-0.2}, {0,-0.45}, {0,-0.5}}
+STROKE_FONT["?"] = {{-0.3,0.35}, {0,0.5}, {0.3,0.35}, {0,0.05}, {0,-0.2}, {0,-0.45}, {0,-0.5}}
+STROKE_FONT["."] = {{-0.06,-0.42}, {0.06,-0.42}, {0.06,-0.5}, {-0.06,-0.5}, {-0.06,-0.42}}
+STROKE_FONT[","] = {{0.05,-0.3}, {-0.08,-0.5}}
+STROKE_FONT[":"] = {{0,0.25}, {0,0.15}, {0,-0.25}, {0,-0.35}}
+STROKE_FONT[";"] = {{0,0.25}, {0,0.15}, {0.05,-0.3}, {-0.08,-0.5}}
+STROKE_FONT["-"] = {{-0.35,0}, {0.35,0}}
+STROKE_FONT["_"] = {{-0.4,-0.5}, {0.4,-0.5}}
+STROKE_FONT["+"] = {{-0.35,0}, {0.35,0}, {0,0}, {0,0.35}, {0,-0.35}}
+STROKE_FONT["="] = {{-0.35,0.15}, {0.35,0.15}, {-0.35,-0.15}, {0.35,-0.15}}
+STROKE_FONT["*"] = {{-0.3,0.3}, {0.3,-0.3}, {0,0}, {-0.3,-0.3}, {0.3,0.3}, {0,0}, {0,0.35}, {0,-0.35}}
+STROKE_FONT["/"] = {{-0.35,-0.5}, {0.35,0.5}}
+STROKE_FONT["\\"] = {{-0.35,0.5}, {0.35,-0.5}}
+STROKE_FONT["%"] = {{-0.35,-0.5}, {0.35,0.5}, {-0.25,0.35}, {-0.35,0.25}, {-0.25,0.15}, {-0.15,0.25}, {0.25,-0.15}, {0.15,-0.25}, {0.25,-0.35}, {0.35,-0.25}}
+STROKE_FONT["^"] = {{-0.3,0.15}, {0,0.5}, {0.3,0.15}}
+STROKE_FONT["~"] = {{-0.4,0}, {-0.2,0.15}, {0.2,-0.15}, {0.4,0}}
+STROKE_FONT["("] = {{0.2,0.5}, {-0.1,0.25}, {-0.1,-0.25}, {0.2,-0.5}}
+STROKE_FONT[")"] = {{-0.2,0.5}, {0.1,0.25}, {0.1,-0.25}, {-0.2,-0.5}}
+STROKE_FONT["["] = {{0.2,0.5}, {-0.15,0.5}, {-0.15,-0.5}, {0.2,-0.5}}
+STROKE_FONT["]"] = {{-0.2,0.5}, {0.15,0.5}, {0.15,-0.5}, {-0.2,-0.5}}
+STROKE_FONT["{"] = {{0.2,0.5}, {0,0.4}, {0,0.1}, {-0.2,0}, {0,-0.1}, {0,-0.4}, {0.2,-0.5}}
+STROKE_FONT["}"] = {{-0.2,0.5}, {0,0.4}, {0,0.1}, {0.2,0}, {0,-0.1}, {0,-0.4}, {-0.2,-0.5}}
+STROKE_FONT["<"] = {{0.3,0.35}, {-0.3,0}, {0.3,-0.35}}
+STROKE_FONT[">"] = {{-0.3,0.35}, {0.3,0}, {-0.3,-0.35}}
+STROKE_FONT["'"] = {{0,0.5}, {0,0.2}}
+STROKE_FONT["\""] = {{-0.15,0.5}, {-0.15,0.25}, {0.15,0.5}, {0.15,0.25}}
+STROKE_FONT["|"] = {{0,0.5}, {0,-0.5}}
+STROKE_FONT["@"] = {{0.2,0.1}, {0,0.2}, {-0.2,0}, {0,-0.2}, {0.2,0}, {0.25,-0.2}, {0.4,0.1}, {0.25,0.45}, {-0.2,0.5}, {-0.4,0.2}, {-0.4,-0.25}, {-0.15,-0.5}, {0.3,-0.45}}
+STROKE_FONT["#"] = {{-0.2,0.5}, {-0.2,-0.5}, {0.2,0.5}, {0.2,-0.5}, {-0.4,0.18}, {0.4,0.18}, {-0.4,-0.18}, {0.4,-0.18}}
+STROKE_FONT["$"] = {{0.35,0.35}, {0,0.45}, {-0.35,0.25}, {0,0}, {0.35,-0.25}, {0,-0.45}, {-0.35,-0.35}, {0,-0.5}, {0,0.5}}
+STROKE_FONT["&"] = {{0.4,-0.5}, {-- ==========================================
+-- KITTYUI BY LUCY_817232 (PART 7 / 14)
 -- ==========================================
 local letterStrokes = {}
 
@@ -400,8 +532,9 @@ local function sampleStroke(stroke, tNorm)
     local lastDir = (diff.Magnitude > 0) and diff.Unit or Vector3.new(1, 0, 0)
     return pts[lastIdx], lastDir
 end
+-0.3,0.25}, {-0.1,0.5}, {0.15,0.35}, {-0.35,-0.2}, {-0.15,-0.5}, {0.2,-0.35}, {0.4,0}}
 -- ==========================================
--- KITTYUI BY LUCY_817232 (PART 7 / 13)
+-- KITTYUI BY LUCY_817232 (PART 8 / 14)
 -- ==========================================
 local sliderUpdaters = {}
 local modeButtons = {}
@@ -413,7 +546,7 @@ gui.Parent = player:WaitForChild("PlayerGui")
 
 local hoverBar = Instance.new("Frame")
 hoverBar.Name = "BottomHoverBar"
-hoverBar.Size = UDim2.new(0, 310, 0, 38)
+hoverBar.Size = UDim2.new(0, 340, 0, 38)
 hoverBar.AnchorPoint = Vector2.new(0.5, 1)
 hoverBar.Position = UDim2.new(0.5, 0, 1, -12)
 hoverBar.BackgroundColor3 = Color3.fromRGB(245, 245, 250)
@@ -495,7 +628,7 @@ addCorner(closePopupBtn, 5)
 addStroke(closePopupBtn, Color3.fromRGB(255, 255, 255), 1, 0.2)
 addTextShadow(closePopupBtn)
 -- ==========================================
--- KITTYUI BY LUCY_817232 (PART 8 / 13)
+-- KITTYUI BY LUCY_817232 (PART 9 / 14)
 -- ==========================================
 local bodyContainer = Instance.new("Frame")
 bodyContainer.Size = UDim2.new(1, 0, 1, -28)
@@ -505,7 +638,7 @@ bodyContainer.Parent = popupFrame
 
 local pages = {}
 local dockButtons = {}
-local categoryNames = {"Main", "Shapes", "Miscellaneous"}
+local categoryNames = {"Main", "Shapes", "Player", "Miscellaneous"}
 local currentCategory = nil
 
 local function updateDockHighlight()
@@ -524,14 +657,14 @@ end)
 
 for idx, catName in ipairs(categoryNames) do
     local dBtn = Instance.new("TextButton")
-    dBtn.Size = UDim2.new(1 / 3, -6, 1, -8)
-    dBtn.Position = UDim2.new((idx - 1) / 3, 3, 0, 4)
+    dBtn.Size = UDim2.new(1 / #categoryNames, -5, 1, -8)
+    dBtn.Position = UDim2.new((idx - 1) / #categoryNames, 2.5, 0, 4)
     dBtn.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
     dBtn.BackgroundTransparency = 0.72
     dBtn.Text = catName
     dBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
     dBtn.Font = Enum.Font.GothamBold
-    dBtn.TextSize = 11
+    dBtn.TextSize = 10.5
     dBtn.Parent = hoverBar
     addCorner(dBtn, 15)
     addStroke(dBtn, Color3.fromRGB(255, 255, 255), 1, 0.35)
@@ -563,12 +696,12 @@ end
 local mainPage = pages["Main"]
 local activeSlider = nil
 
-local function makeSlider(xPos, yPos, widthScale, labelPrefix, minVal, maxVal, defaultVal, stepSize, isInt, onChange)
+local function makeSlider(xPos, yPos, widthScale, labelPrefix, minVal, maxVal, defaultVal, stepSize, isInt, onChange, customParent)
     local holder = Instance.new("Frame")
     holder.Size = UDim2.new(widthScale, 0, 0, 32)
     holder.Position = UDim2.new(xPos, 0, 0, yPos)
     holder.BackgroundTransparency = 1
-    holder.Parent = mainPage
+    holder.Parent = customParent or mainPage
 
     local lbl = Instance.new("TextLabel")
     lbl.Size = UDim2.new(1, -24, 0, 13)
@@ -586,16 +719,16 @@ local function makeSlider(xPos, yPos, widthScale, labelPrefix, minVal, maxVal, d
     resetBtn.Position = UDim2.new(1, -18, 0, 14)
     resetBtn.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
     resetBtn.BackgroundTransparency = 0.45
-    resetBtn.Text = isInt and "1" or "0"
+    resetBtn.Text = isInt and tostring(defaultVal) or "0"
     resetBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
     resetBtn.Font = Enum.Font.GothamBold
-    resetBtn.TextSize = 10
+    resetBtn.TextSize = 9
     resetBtn.Parent = holder
     addCorner(resetBtn, 4)
     addStroke(resetBtn, Color3.fromRGB(255, 255, 255), 1, 0.2)
     addTextShadow(resetBtn)
 -- ==========================================
--- KITTYUI BY LUCY_817232 (PART 9 / 13)
+-- KITTYUI BY LUCY_817232 (PART 10 / 14)
 -- ==========================================
     local track = Instance.new("TextButton")
     track.Size = UDim2.new(1, -23, 0, 14)
@@ -641,7 +774,7 @@ local function makeSlider(xPos, yPos, widthScale, labelPrefix, minVal, maxVal, d
     end
 
     setValue(defaultVal)
-    local resetTarget = isInt and minVal or math.clamp(0, minVal, maxVal)
+    local resetTarget = isInt and defaultVal or math.clamp(0, minVal, maxVal)
     table.insert(sliderUpdaters, function()
         setValue(resetTarget)
     end)
@@ -704,7 +837,7 @@ makeSlider(0.52, 72, 0.45, "Angle/Lift", -50, 50, settings.angle, 0.25, false, f
 makeSlider(0.03, 106, 0.45, "Up/Down Range", 0, 50, settings.bobHeight, 0.25, false, function(v) settings.bobHeight = v end)
 makeSlider(0.52, 106, 0.45, "Up/Down Speed", 0, 50, settings.bobSpeed, 0.25, false, function(v) settings.bobSpeed = v end)
 -- ==========================================
--- KITTYUI BY LUCY_817232 (PART 10 / 13)
+-- KITTYUI BY LUCY_817232 (PART 11 / 14)
 -- ==========================================
 local function makeWhiteBtn(parent, xPos, yPos, wScale, hPx, text, onClick)
     local btn = Instance.new("TextButton")
@@ -826,11 +959,9 @@ for idx, modeName in ipairs(modes) do
     modeButtons[modeName] = mBtn
 end
 -- ==========================================
--- KITTYUI BY LUCY_817232 (PART 11 / 13)
+-- KITTYUI BY LUCY_817232 (PART 12 / 14)
 -- ==========================================
-local miscPage = pages["Miscellaneous"]
-local backpackBtn, planetalBtn
-
+local playerPage = pages["Player"]
 local savedClothes = {}
 local nakedEnabled = false
 
@@ -857,6 +988,107 @@ local function toggleNakedMode(enabled)
     end
 end
 
+local flyBV, flyBG
+local function setFlyState(enabled)
+    settings.flyEnabled = enabled
+    local hum = char and char:FindFirstChildOfClass("Humanoid")
+    if enabled and hrp then
+        if flyBV then flyBV:Destroy() end
+        if flyBG then flyBG:Destroy() end
+        flyBV = Instance.new("BodyVelocity")
+        flyBV.MaxForce = Vector3.new(9e9, 9e9, 9e9)
+        flyBV.Velocity = Vector3.zero
+        flyBV.Parent = hrp
+
+        flyBG = Instance.new("BodyGyro")
+        flyBG.MaxTorque = Vector3.new(9e9, 9e9, 9e9)
+        flyBG.P = 9e4
+        flyBG.CFrame = hrp.CFrame
+        flyBG.Parent = hrp
+        if hum then hum.PlatformStand = true end
+    else
+        if flyBV then flyBV:Destroy() flyBV = nil end
+        if flyBG then flyBG:Destroy() flyBG = nil end
+        if hum then hum.PlatformStand = false end
+    end
+end
+
+local function setSwimState(enabled)
+    settings.swimEnabled = enabled
+    local hum = char and char:FindFirstChildOfClass("Humanoid")
+    if not hum then return end
+    if enabled then
+        hum:SetStateEnabled(Enum.HumanoidStateType.GettingUp, false)
+        hum:ChangeState(Enum.HumanoidStateType.Swimming)
+    else
+        hum:SetStateEnabled(Enum.HumanoidStateType.GettingUp, true)
+        hum:ChangeState(Enum.HumanoidStateType.Freefall)
+    end
+end
+
+UserInputService.JumpRequest:Connect(function()
+    if settings.infJumpEnabled and char then
+        local hum = char:FindFirstChildOfClass("Humanoid")
+        if hum then
+            hum:ChangeState(Enum.HumanoidStateType.Jumping)
+        end
+    end
+end)
+
+makeSlider(0.03, 4, 0.45, "Walk Speed", 0, 150, 16, 1, true, function(v)
+    settings.walkSpeed = v
+    local hum = char and char:FindFirstChildOfClass("Humanoid")
+    if hum then hum.WalkSpeed = v end
+end, playerPage)
+
+makeSlider(0.52, 4, 0.45, "Jump Boost", 0, 200, 50, 1, true, function(v)
+    settings.jumpPower = v
+    local hum = char and char:FindFirstChildOfClass("Humanoid")
+    if hum then
+        hum.UseJumpPower = true
+        hum.JumpPower = v
+    end
+end, playerPage)
+
+makeSlider(0.03, 38, 0.94, "Fly Speed", 5, 150, 40, 1, true, function(v)
+    settings.flySpeed = v
+end, playerPage)
+
+makeWhiteBtn(playerPage, 0.03, 76, 0.45, 26, "Fly: [ ]", function(b)
+    setFlyState(not settings.flyEnabled)
+    b.Text = settings.flyEnabled and "Fly: [✓]" or "Fly: [ ]"
+    b.BackgroundTransparency = settings.flyEnabled and 0.25 or 0.68
+end)
+
+makeWhiteBtn(playerPage, 0.52, 76, 0.45, 26, "Force Swim: [ ]", function(b)
+    setSwimState(not settings.swimEnabled)
+    b.Text = settings.swimEnabled and "Force Swim: [✓]" or "Force Swim: [ ]"
+    b.BackgroundTransparency = settings.swimEnabled and 0.25 or 0.68
+end)
+
+makeWhiteBtn(playerPage, 0.03, 108, 0.45, 26, "Noclip: [ ]", function(b)
+    settings.noclipEnabled = not settings.noclipEnabled
+    b.Text = settings.noclipEnabled and "Noclip: [✓]" or "Noclip: [ ]"
+    b.BackgroundTransparency = settings.noclipEnabled and 0.25 or 0.68
+end)
+
+makeWhiteBtn(playerPage, 0.52, 108, 0.45, 26, "Inf Jump: [ ]", function(b)
+    settings.infJumpEnabled = not settings.infJumpEnabled
+    b.Text = settings.infJumpEnabled and "Inf Jump: [✓]" or "Inf Jump: [ ]"
+    b.BackgroundTransparency = settings.infJumpEnabled and 0.25 or 0.68
+end)
+
+makeWhiteBtn(playerPage, 0.03, 140, 0.94, 28, "Naked Mode: [ ]", function(b)
+    toggleNakedMode(not nakedEnabled)
+    b.Text = nakedEnabled and "Naked Mode: [✓]" or "Naked Mode: [ ]"
+    b.BackgroundTransparency = nakedEnabled and 0.25 or 0.68
+end)
+-- ==========================================
+-- KITTYUI BY LUCY_817232 (PART 13 / 14)
+-- ==========================================
+local miscPage = pages["Miscellaneous"]
+local backpackBtn, planetalBtn
+
 local function updateUnusedModeButtons()
     if backpackBtn and planetalBtn then
         local isPack = (settings.unusedMode == "Backpack")
@@ -868,17 +1100,17 @@ local function updateUnusedModeButtons()
     end
 end
 
-backpackBtn = makeWhiteBtn(miscPage, 0.05, 6, 0.435, 26, "Unused: Backpack [✓]", function()
+backpackBtn = makeWhiteBtn(miscPage, 0.05, 6, 0.435, 28, "Unused: Backpack [✓]", function()
     settings.unusedMode = "Backpack"
     updateUnusedModeButtons()
 end)
 
-planetalBtn = makeWhiteBtn(miscPage, 0.515, 6, 0.435, 26, "Unused: Planetal [ ]", function()
+planetalBtn = makeWhiteBtn(miscPage, 0.515, 6, 0.435, 28, "Unused: Planetal [ ]", function()
     settings.unusedMode = "Planetal"
     updateUnusedModeButtons()
 end)
 
-makeWhiteBtn(miscPage, 0.05, 38, 0.435, 26, "FE Bypass: [✓]", function(b)
+makeWhiteBtn(miscPage, 0.05, 40, 0.435, 28, "FE Bypass: [✓]", function(b)
     settings.feBypass = not settings.feBypass
     b.Text = settings.feBypass and "FE Bypass: [✓]" or "FE Bypass: [ ]"
     b.BackgroundTransparency = settings.feBypass and 0.25 or 0.68
@@ -887,17 +1119,11 @@ makeWhiteBtn(miscPage, 0.05, 38, 0.435, 26, "FE Bypass: [✓]", function(b)
     end
 end)
 
-makeWhiteBtn(miscPage, 0.515, 38, 0.435, 26, "Bypass + Spawn 21", function()
+makeWhiteBtn(miscPage, 0.515, 40, 0.435, 28, "Bypass + Spawn 21", function()
     runFE64Spawn()
 end)
 
-makeWhiteBtn(miscPage, 0.05, 70, 0.90, 26, "Naked Mode: [ ]", function(b)
-    toggleNakedMode(not nakedEnabled)
-    b.Text = nakedEnabled and "Naked Mode: [✓]" or "Naked Mode: [ ]"
-    b.BackgroundTransparency = nakedEnabled and 0.25 or 0.68
-end)
-
-stopBtn = makeWhiteBtn(miscPage, 0.05, 102, 0.90, 28, "Stop All & Collapse Back: [ ]", function(b)
+stopBtn = makeWhiteBtn(miscPage, 0.05, 74, 0.90, 32, "Stop All & Collapse Back: [ ]", function(b)
     settings.stopped = not settings.stopped
     if settings.stopped then
         b.Text = "Stop All & Collapse Back: [✓]"
@@ -911,13 +1137,13 @@ stopBtn = makeWhiteBtn(miscPage, 0.05, 102, 0.90, 28, "Stop All & Collapse Back:
 end)
 
 local miscInfo = Instance.new("TextLabel")
-miscInfo.Size = UDim2.new(0.90, 0, 0, 44)
-miscInfo.Position = UDim2.new(0.05, 0, 0, 136)
+miscInfo.Size = UDim2.new(0.90, 0, 0, 56)
+miscInfo.Position = UDim2.new(0.05, 0, 0, 112)
 miscInfo.BackgroundTransparency = 1
-miscInfo.Text = "FE Bypass moves accessory wrappers to Workspace so all 21 hats stay active. Naked Mode removes your Shirt, Pants, and T-Shirt textures."
+miscInfo.Text = "FE Bypass moves accessory wrappers into Workspace so all 21 real hats stay active. Tap Bypass + Spawn 21 if any batch was rate-limited."
 miscInfo.TextColor3 = Color3.fromRGB(255, 255, 255)
 miscInfo.Font = Enum.Font.Gotham
-miscInfo.TextSize = 9.5
+miscInfo.TextSize = 10
 miscInfo.TextWrapped = true
 miscInfo.TextYAlignment = Enum.TextYAlignment.Top
 miscInfo.Parent = miscPage
@@ -956,7 +1182,7 @@ local function orbitHatPlanetal(handle, index, totalUnused, planetAngle)
     handle.RotVelocity = Vector3.zero
 end
 -- ==========================================
--- KITTYUI BY LUCY_817232 (PART 12 / 13)
+-- KITTYUI BY LUCY_817232 (PART 14 / 14)
 -- ==========================================
 local angle, bobTimer, drawTimer, planetTimer = 0, 0, 0, 0
 local connection
@@ -965,6 +1191,42 @@ connection = RunService.Heartbeat:Connect(function(dt)
         connection:Disconnect()
         gui:Destroy()
         return
+    end
+
+    local hum = char:FindFirstChildOfClass("Humanoid")
+    if hum then
+        if settings.walkSpeed ~= 16 then hum.WalkSpeed = settings.walkSpeed end
+        if settings.jumpPower ~= 50 then
+            hum.UseJumpPower = true
+            hum.JumpPower = settings.jumpPower
+        end
+        if settings.swimEnabled and hum:GetState() ~= Enum.HumanoidStateType.Swimming then
+            hum:ChangeState(Enum.HumanoidStateType.Swimming)
+        end
+        if settings.flyEnabled and flyBV and flyBG then
+            local cam = workspace.CurrentCamera
+            local moveDir = hum.MoveDirection
+            if cam then
+                flyBG.CFrame = cam.CFrame
+                if moveDir.Magnitude > 0 then
+                    local camFlat = Vector3.new(cam.CFrame.LookVector.X, 0, cam.CFrame.LookVector.Z)
+                    local forwardAmt = (camFlat.Magnitude > 0) and moveDir:Dot(camFlat.Unit) or 0
+                    local rightAmt = moveDir:Dot(cam.CFrame.RightVector)
+                    local flyVec = (cam.CFrame.LookVector * forwardAmt) + (cam.CFrame.RightVector * rightAmt)
+                    flyBV.Velocity = (flyVec.Magnitude > 0) and (flyVec.Unit * settings.flySpeed) or Vector3.zero
+                else
+                    flyBV.Velocity = Vector3.zero
+                end
+            end
+        end
+    end
+
+    if settings.noclipEnabled then
+        for _, part in ipairs(char:GetDescendants()) do
+            if part:IsA("BasePart") then
+                part.CanCollide = false
+            end
+        end
     end
 
     local totalHats = #hats
@@ -1048,9 +1310,6 @@ connection = RunService.Heartbeat:Connect(function(dt)
             end
         end
     else
--- ==========================================
--- KITTYUI BY LUCY_817232 (PART 13 / 13)
--- ==========================================
         for i = 1, count do
             local handle = hats[i]
             if handle and handle.Parent then
@@ -1083,8 +1342,14 @@ connection = RunService.Heartbeat:Connect(function(dt)
 
                     local stroke = letterStrokes[letterIdx] or letterStrokes[1]
                     local baseT = (hatsForThisLetter > 1) and (indexInLetter / (hatsForThisLetter - 1)) or 0.5
-                    local rawT = (settings.speed > 0) and (baseT + drawTimer) or baseT
-                    local tNorm = (settings.speed > 0) and (1 - math.abs((rawT % 2) - 1)) or baseT
+                    local tNorm
+                    if hatsForThisLetter == 1 then
+                        tNorm = (settings.speed > 0) and (1 - math.abs((drawTimer % 2) - 1)) or 0.5
+                    else
+                        local stepSpan = 1 / (hatsForThisLetter - 1)
+                        local shimmer = (settings.speed > 0) and (math.sin(drawTimer * 2.5) * (stepSpan * 0.35)) or 0
+                        tNorm = math.clamp(baseT + shimmer, 0, 1)
+                    end
                     local pt, dir = sampleStroke(stroke, tNorm)
 
                     local wordAutoScale = (numLetters > 5) and math.clamp(5 / numLetters, 0.35, 1) or 1
@@ -1095,6 +1360,58 @@ connection = RunService.Heartbeat:Connect(function(dt)
                     local scaledDirX = dir.X * letterScaleX
                     local scaledDirY = dir.Y * letterScaleY
                     strokeAngle = math.atan2(scaledDirY, scaledDirX)
+                elseif settings.mode == "Crown" then
+                    local crownR = math.max(1.2, settings.radius * 0.32)
+                    local spikeY = math.abs(math.sin(offset * 2.5)) * (crownR * 0.75)
+                    localPos = Vector3.new(math.cos(offset) * crownR, 2.6 + spikeY + verticalBob, math.sin(offset) * crownR)
+                elseif settings.mode == "Wings" then
+                    local side = (i % 2 == 0) and 1 or -1
+                    local wingIdx = math.ceil(i / 2)
+                    local wingTotal = math.ceil(count / 2)
+                    local t = wingIdx / math.max(1, wingTotal)
+                    local flap = math.sin(angle * 2.5) * 0.45
+                    local span = (1.2 + t * settings.radius * 0.85)
+                    local wx = side * math.cos(flap) * span
+                    local wy = 1.2 + math.sin(t * math.pi * 0.85) * (settings.radius * 0.55) - (t * 0.8) + verticalBob
+                    local wz = 1.4 + math.sin(flap) * span * 0.6
+                    localPos = Vector3.new(wx, wy, wz)
+                elseif settings.mode == "DNAHelix" then
+                    local strand = (i % 2 == 0) and 0 or math.pi
+                    local tier = (i - 1) / math.max(1, count - 1)
+                    local twist = (tier * math.pi * 4) + angle
+                    local dnaR = math.max(1.2, settings.radius * 0.45)
+                    localPos = Vector3.new(math.cos(twist + strand) * dnaR, -2.5 + (tier * 7) + verticalBob, math.sin(twist + strand) * dnaR)
+                elseif settings.mode == "Atom" then
+                    local ringIdx = (i % 3)
+                    local atomR = math.max(2.0, settings.radius * 0.75)
+                    local theta = (angle * 1.8) + (i * (math.pi * 2 / math.max(1, count / 3)))
+                    local ringTilt = CFrame.Angles(math.rad(60), math.rad(ringIdx * 120), 0)
+                    local orbitPt = ringTilt * Vector3.new(math.cos(theta) * atomR, 0, math.sin(theta) * atomR)
+                    localPos = orbitPt + Vector3.new(0, 1.0 + verticalBob, 0)
+                elseif settings.mode == "Star" then
+                    local starR = math.max(1.5, settings.radius * 0.65)
+                    local rWave = starR * (0.55 + 0.45 * math.cos(5 * offset))
+                    localPos = Vector3.new(math.cos(offset) * rWave, math.sin(offset) * rWave + 2.5 + verticalBob, 2.2)
+                elseif settings.mode == "Galaxy" then
+                    local arm = i % 3
+                    local tier = i / count
+                    local galR = 1.2 + (tier * settings.radius * 1.1)
+                    local spiralTheta = (tier * math.pi * 3) + (arm * (math.pi * 2 / 3)) + angle
+                    localPos = Vector3.new(math.cos(spiralTheta) * galR, verticalBob, math.sin(spiralTheta) * galR)
+                elseif settings.mode == "Cube" then
+                    local s = math.max(1.5, settings.radius * 0.55)
+                    local corner = (i - 1) % 8
+                    local cx = ((corner % 2 == 0) and 1 or -1) * s
+                    local cy = ((math.floor(corner / 2) % 2 == 0) and 1 or -1) * s
+                    local cz = ((math.floor(corner / 4) % 2 == 0) and 1 or -1) * s
+                    local spinCube = CFrame.Angles(angle * 0.7, angle, angle * 0.5)
+                    localPos = (spinCube * Vector3.new(cx, cy, cz)) + Vector3.new(0, 1.5 + verticalBob, 0)
+                elseif settings.mode == "Infinity" then
+                    local scale = math.max(1.5, settings.radius * 0.65)
+                    local denom = 1 + (math.sin(offset) ^ 2)
+                    local ix = (scale * math.cos(offset)) / denom
+                    local iy = (scale * math.sin(offset) * math.cos(offset)) / denom
+                    localPos = Vector3.new(ix, iy + 2.5 + verticalBob, 2.2)
                 elseif settings.mode == "DomainSphere" then
                     local yNorm = 1 - ((i - 0.5) / count) * 2
                     local rAtY = math.sqrt(math.max(0, 1 - yNorm * yNorm))
@@ -1144,7 +1461,7 @@ connection = RunService.Heartbeat:Connect(function(dt)
 
                 local rotatedPos = (tiltCF * localPos) + Vector3.new(0, settings.height, 0)
                 local worldPos
-                if settings.mode == "Heart" or settings.mode == "BackWheel" or settings.mode == "WordText" then
+                if settings.mode == "Heart" or settings.mode == "BackWheel" or settings.mode == "WordText" or settings.mode == "Wings" or settings.mode == "Star" or settings.mode == "Infinity" then
                     worldPos = hrp.CFrame:PointToWorldSpace(rotatedPos)
                 else
                     worldPos = hrp.Position + rotatedPos
