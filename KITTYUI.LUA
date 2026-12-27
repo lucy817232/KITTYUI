@@ -44,158 +44,160 @@ end
 -- ==========================================
 -- KITTYUI BY LUCY_817232 (PART 2 / 14)
 -- ==========================================
-local VALID_KEY = "KITTYHUBZr4E"
-local DEV_KEY = "LUCY817232 LOVE"
-local keyVerified = false
-local keyCancelled = false
 local isDevLogin = false
+do
+    local VALID_KEY = "KITTYHUBZr4E"
+    local DEV_KEY = "LUCY817232 LOVE"
+    local keyVerified = false
+    local keyCancelled = false
 
-local keyGui = Instance.new("ScreenGui")
-keyGui.Name = "KittyKeyUI"
-keyGui.ResetOnSpawn = false
-keyGui.Parent = player:WaitForChild("PlayerGui")
+    local keyGui = Instance.new("ScreenGui")
+    keyGui.Name = "KittyKeyUI"
+    keyGui.ResetOnSpawn = false
+    keyGui.Parent = player:WaitForChild("PlayerGui")
 
-local keyFrame = Instance.new("Frame")
-keyFrame.Size = UDim2.new(0, 290, 0, 155)
-keyFrame.Position = UDim2.new(0.5, -145, 0.5, -77)
-keyFrame.BackgroundColor3 = Color3.fromRGB(245, 245, 250)
-keyFrame.BackgroundTransparency = 0.2
-keyFrame.BorderSizePixel = 0
-keyFrame.Active = true
-keyFrame.Draggable = true
-keyFrame.Parent = keyGui
-addCorner(keyFrame, 12)
-addStroke(keyFrame, Color3.fromRGB(255, 255, 255), 1.8, 0.1)
+    local keyFrame = Instance.new("Frame")
+    keyFrame.Size = UDim2.new(0, 290, 0, 155)
+    keyFrame.Position = UDim2.new(0.5, -145, 0.5, -77)
+    keyFrame.BackgroundColor3 = Color3.fromRGB(245, 245, 250)
+    keyFrame.BackgroundTransparency = 0.2
+    keyFrame.BorderSizePixel = 0
+    keyFrame.Active = true
+    keyFrame.Draggable = true
+    keyFrame.Parent = keyGui
+    addCorner(keyFrame, 12)
+    addStroke(keyFrame, Color3.fromRGB(255, 255, 255), 1.8, 0.1)
 
-local keyTitleBar = Instance.new("Frame")
-keyTitleBar.Size = UDim2.new(1, 0, 0, 32)
-keyTitleBar.BackgroundColor3 = Color3.fromRGB(220, 220, 232)
-keyTitleBar.BackgroundTransparency = 0.2
-keyTitleBar.BorderSizePixel = 0
-keyTitleBar.Parent = keyFrame
-addCorner(keyTitleBar, 12)
+    local keyTitleBar = Instance.new("Frame")
+    keyTitleBar.Size = UDim2.new(1, 0, 0, 32)
+    keyTitleBar.BackgroundColor3 = Color3.fromRGB(220, 220, 232)
+    keyTitleBar.BackgroundTransparency = 0.2
+    keyTitleBar.BorderSizePixel = 0
+    keyTitleBar.Parent = keyFrame
+    addCorner(keyTitleBar, 12)
 
-local keyTitle = Instance.new("TextLabel")
-keyTitle.Size = UDim2.new(1, -66, 1, 0)
-keyTitle.Position = UDim2.new(0, 10, 0, 0)
-keyTitle.BackgroundTransparency = 1
-keyTitle.Text = "KittyUI by Lucy_817232 • Key"
-keyTitle.TextColor3 = Color3.fromRGB(255, 255, 255)
-keyTitle.Font = Enum.Font.GothamBold
-keyTitle.TextSize = 11
-keyTitle.TextXAlignment = Enum.TextXAlignment.Left
-keyTitle.Parent = keyTitleBar
-addTextShadow(keyTitle)
+    local keyTitle = Instance.new("TextLabel")
+    keyTitle.Size = UDim2.new(1, -66, 1, 0)
+    keyTitle.Position = UDim2.new(0, 10, 0, 0)
+    keyTitle.BackgroundTransparency = 1
+    keyTitle.Text = "KittyUI by Lucy_817232 • Key"
+    keyTitle.TextColor3 = Color3.fromRGB(255, 255, 255)
+    keyTitle.Font = Enum.Font.GothamBold
+    keyTitle.TextSize = 11
+    keyTitle.TextXAlignment = Enum.TextXAlignment.Left
+    keyTitle.Parent = keyTitleBar
+    addTextShadow(keyTitle)
 
-local minKeyBtn = Instance.new("TextButton")
-minKeyBtn.Size = UDim2.new(0, 22, 0, 20)
-minKeyBtn.Position = UDim2.new(1, -54, 0.5, -10)
-minKeyBtn.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-minKeyBtn.BackgroundTransparency = 0.45
-minKeyBtn.Text = "-"
-minKeyBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-minKeyBtn.Font = Enum.Font.GothamBold
-minKeyBtn.TextSize = 12
-minKeyBtn.Parent = keyTitleBar
-addCorner(minKeyBtn, 5)
-addStroke(minKeyBtn, Color3.fromRGB(255, 255, 255), 1, 0.2)
-addTextShadow(minKeyBtn)
+    local minKeyBtn = Instance.new("TextButton")
+    minKeyBtn.Size = UDim2.new(0, 22, 0, 20)
+    minKeyBtn.Position = UDim2.new(1, -54, 0.5, -10)
+    minKeyBtn.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+    minKeyBtn.BackgroundTransparency = 0.45
+    minKeyBtn.Text = "-"
+    minKeyBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    minKeyBtn.Font = Enum.Font.GothamBold
+    minKeyBtn.TextSize = 12
+    minKeyBtn.Parent = keyTitleBar
+    addCorner(minKeyBtn, 5)
+    addStroke(minKeyBtn, Color3.fromRGB(255, 255, 255), 1, 0.2)
+    addTextShadow(minKeyBtn)
 
-local closeKeyBtn = Instance.new("TextButton")
-closeKeyBtn.Size = UDim2.new(0, 22, 0, 20)
-closeKeyBtn.Position = UDim2.new(1, -28, 0.5, -10)
-closeKeyBtn.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-closeKeyBtn.BackgroundTransparency = 0.45
-closeKeyBtn.Text = "X"
-closeKeyBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-closeKeyBtn.Font = Enum.Font.GothamBold
-closeKeyBtn.TextSize = 10
-closeKeyBtn.Parent = keyTitleBar
-addCorner(closeKeyBtn, 5)
-addStroke(closeKeyBtn, Color3.fromRGB(255, 255, 255), 1, 0.2)
-addTextShadow(closeKeyBtn)
+    local closeKeyBtn = Instance.new("TextButton")
+    closeKeyBtn.Size = UDim2.new(0, 22, 0, 20)
+    closeKeyBtn.Position = UDim2.new(1, -28, 0.5, -10)
+    closeKeyBtn.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+    closeKeyBtn.BackgroundTransparency = 0.45
+    closeKeyBtn.Text = "X"
+    closeKeyBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    closeKeyBtn.Font = Enum.Font.GothamBold
+    closeKeyBtn.TextSize = 10
+    closeKeyBtn.Parent = keyTitleBar
+    addCorner(closeKeyBtn, 5)
+    addStroke(closeKeyBtn, Color3.fromRGB(255, 255, 255), 1, 0.2)
+    addTextShadow(closeKeyBtn)
 -- ==========================================
 -- KITTYUI BY LUCY_817232 (PART 3 / 14)
 -- ==========================================
-local keyBody = Instance.new("Frame")
-keyBody.Size = UDim2.new(1, 0, 1, -32)
-keyBody.Position = UDim2.new(0, 0, 0, 32)
-keyBody.BackgroundTransparency = 1
-keyBody.Parent = keyFrame
+    local keyBody = Instance.new("Frame")
+    keyBody.Size = UDim2.new(1, 0, 1, -32)
+    keyBody.Position = UDim2.new(0, 0, 0, 32)
+    keyBody.BackgroundTransparency = 1
+    keyBody.Parent = keyFrame
 
-local keyBox = Instance.new("TextBox")
-keyBox.Size = UDim2.new(0.86, 0, 0, 34)
-keyBox.Position = UDim2.new(0.07, 0, 0, 14)
-keyBox.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-keyBox.BackgroundTransparency = 0.45
-keyBox.PlaceholderText = "Enter Key Here..."
-keyBox.PlaceholderColor3 = Color3.fromRGB(235, 235, 245)
-keyBox.Text = ""
-keyBox.TextColor3 = Color3.fromRGB(255, 255, 255)
-keyBox.Font = Enum.Font.GothamBold
-keyBox.TextSize = 12
-keyBox.ClearTextOnFocus = false
-keyBox.Parent = keyBody
-addCorner(keyBox, 7)
-addStroke(keyBox, Color3.fromRGB(255, 255, 255), 1.2, 0.2)
-addTextShadow(keyBox)
+    local keyBox = Instance.new("TextBox")
+    keyBox.Size = UDim2.new(0.86, 0, 0, 34)
+    keyBox.Position = UDim2.new(0.07, 0, 0, 14)
+    keyBox.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+    keyBox.BackgroundTransparency = 0.45
+    keyBox.PlaceholderText = "Enter Key Here..."
+    keyBox.PlaceholderColor3 = Color3.fromRGB(235, 235, 245)
+    keyBox.Text = ""
+    keyBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+    keyBox.Font = Enum.Font.GothamBold
+    keyBox.TextSize = 12
+    keyBox.ClearTextOnFocus = false
+    keyBox.Parent = keyBody
+    addCorner(keyBox, 7)
+    addStroke(keyBox, Color3.fromRGB(255, 255, 255), 1.2, 0.2)
+    addTextShadow(keyBox)
 
-local statusLbl = Instance.new("TextLabel")
-statusLbl.Size = UDim2.new(0.86, 0, 0, 18)
-statusLbl.Position = UDim2.new(0.07, 0, 0, 52)
-statusLbl.BackgroundTransparency = 1
-statusLbl.Text = "Enter key to unlock & run FE 21-hat bypass"
-statusLbl.TextColor3 = Color3.fromRGB(255, 255, 255)
-statusLbl.Font = Enum.Font.Gotham
-statusLbl.TextSize = 10
-statusLbl.Parent = keyBody
-addTextShadow(statusLbl)
+    local statusLbl = Instance.new("TextLabel")
+    statusLbl.Size = UDim2.new(0.86, 0, 0, 18)
+    statusLbl.Position = UDim2.new(0.07, 0, 0, 52)
+    statusLbl.BackgroundTransparency = 1
+    statusLbl.Text = "Enter key to unlock & run FE 21-hat bypass"
+    statusLbl.TextColor3 = Color3.fromRGB(255, 255, 255)
+    statusLbl.Font = Enum.Font.Gotham
+    statusLbl.TextSize = 10
+    statusLbl.Parent = keyBody
+    addTextShadow(statusLbl)
 
-local submitBtn = Instance.new("TextButton")
-submitBtn.Size = UDim2.new(0.86, 0, 0, 32)
-submitBtn.Position = UDim2.new(0.07, 0, 0, 76)
-submitBtn.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-submitBtn.BackgroundTransparency = 0.3
-submitBtn.Text = "Unlock KittyUI"
-submitBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
-submitBtn.Font = Enum.Font.GothamBold
-submitBtn.TextSize = 12
-submitBtn.Parent = keyBody
-addCorner(submitBtn, 7)
-addStroke(submitBtn, Color3.fromRGB(255, 255, 255), 1.2, 0.15)
-addTextShadow(submitBtn)
+    local submitBtn = Instance.new("TextButton")
+    submitBtn.Size = UDim2.new(0.86, 0, 0, 32)
+    submitBtn.Position = UDim2.new(0.07, 0, 0, 76)
+    submitBtn.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+    submitBtn.BackgroundTransparency = 0.3
+    submitBtn.Text = "Unlock KittyUI"
+    submitBtn.TextColor3 = Color3.fromRGB(255, 255, 255)
+    submitBtn.Font = Enum.Font.GothamBold
+    submitBtn.TextSize = 12
+    submitBtn.Parent = keyBody
+    addCorner(submitBtn, 7)
+    addStroke(submitBtn, Color3.fromRGB(255, 255, 255), 1.2, 0.15)
+    addTextShadow(submitBtn)
 
-local keyMinimized = false
-minKeyBtn.MouseButton1Click:Connect(function()
-    keyMinimized = not keyMinimized
-    keyBody.Visible = not keyMinimized
-    keyFrame.Size = keyMinimized and UDim2.new(0, 290, 0, 32) or UDim2.new(0, 290, 0, 155)
-    minKeyBtn.Text = keyMinimized and "+" or "-"
-end)
+    local keyMinimized = false
+    minKeyBtn.MouseButton1Click:Connect(function()
+        keyMinimized = not keyMinimized
+        keyBody.Visible = not keyMinimized
+        keyFrame.Size = keyMinimized and UDim2.new(0, 290, 0, 32) or UDim2.new(0, 290, 0, 155)
+        minKeyBtn.Text = keyMinimized and "+" or "-"
+    end)
 
-closeKeyBtn.MouseButton1Click:Connect(function()
-    keyCancelled = true
-    keyGui:Destroy()
-end)
-
-submitBtn.MouseButton1Click:Connect(function()
-    local trimmed = string.match(keyBox.Text, "^%s*(.-)%s*$") or ""
-    if trimmed == VALID_KEY then
-        isDevLogin = false
-        keyVerified = true
+    closeKeyBtn.MouseButton1Click:Connect(function()
+        keyCancelled = true
         keyGui:Destroy()
-    elseif string.upper(trimmed) == DEV_KEY or string.upper(string.gsub(trimmed, "%s+", "")) == "LUCY817232LOVE" then
-        isDevLogin = true
-        keyVerified = true
-        keyGui:Destroy()
-    else
-        statusLbl.Text = "Invalid Key! Try again."
-        keyBox.Text = ""
-    end
-end)
+    end)
 
-repeat task.wait(0.1) until keyVerified or keyCancelled
-if keyCancelled then return end
+    submitBtn.MouseButton1Click:Connect(function()
+        local trimmed = string.match(keyBox.Text, "^%s*(.-)%s*$") or ""
+        if trimmed == VALID_KEY then
+            isDevLogin = false
+            keyVerified = true
+            keyGui:Destroy()
+        elseif string.upper(trimmed) == DEV_KEY or string.upper(string.gsub(trimmed, "%s+", "")) == "LUCY817232LOVE" then
+            isDevLogin = true
+            keyVerified = true
+            keyGui:Destroy()
+        else
+            statusLbl.Text = "Invalid Key! Try again."
+            keyBox.Text = ""
+        end
+    end)
+
+    repeat task.wait(0.1) until keyVerified or keyCancelled
+    if keyCancelled then return end
+end
 -- ==========================================
 -- KITTYUI BY LUCY_817232 (PART 4 / 14)
 -- ==========================================
@@ -461,7 +463,8 @@ STROKE_FONT["|"] = {{0,0.5}, {0,-0.5}}
 STROKE_FONT["@"] = {{0.2,0.1}, {0,0.2}, {-0.2,0}, {0,-0.2}, {0.2,0}, {0.25,-0.2}, {0.4,0.1}, {0.25,0.45}, {-0.2,0.5}, {-0.4,0.2}, {-0.4,-0.25}, {-0.15,-0.5}, {0.3,-0.45}}
 STROKE_FONT["#"] = {{-0.2,0.5}, {-0.2,-0.5}, {0.2,0.5}, {0.2,-0.5}, {-0.4,0.18}, {0.4,0.18}, {-0.4,-0.18}, {0.4,-0.18}}
 STROKE_FONT["$"] = {{0.35,0.35}, {0,0.45}, {-0.35,0.25}, {0,0}, {0.35,-0.25}, {0,-0.45}, {-0.35,-0.35}, {0,-0.5}, {0,0.5}}
-STROKE_FONT["&"] = {{0.4,-0.5}, {-- ==========================================
+STROKE_FONT["&"] = {{0.4,-0.5}, {-0.3,0.25}, {-0.1,0.5}, {0.15,0.35}, {-0.35,-0.2}, {-0.15,-0.5}, {0.2,-0.35}, {0.4,0}}
+-- ==========================================
 -- KITTYUI BY LUCY_817232 (PART 7 / 14)
 -- ==========================================
 local letterStrokes = {}
@@ -532,7 +535,6 @@ local function sampleStroke(stroke, tNorm)
     local lastDir = (diff.Magnitude > 0) and diff.Unit or Vector3.new(1, 0, 0)
     return pts[lastIdx], lastDir
 end
--0.3,0.25}, {-0.1,0.5}, {0.15,0.35}, {-0.35,-0.2}, {-0.15,-0.5}, {0.2,-0.35}, {0.4,0}}
 -- ==========================================
 -- KITTYUI BY LUCY_817232 (PART 8 / 14)
 -- ==========================================
@@ -879,7 +881,6 @@ refreshBtn = makeWhiteBtn(mainPage, 0.735, 146, 0.235, 26, "Refresh (0/21)", fun
     refreshHats()
 end)
 
-local shapesPage = pages["Shapes"]
 local stopBtn
 
 local function updateModeCheckboxes()
@@ -891,62 +892,29 @@ local function updateModeCheckboxes()
     end
 end
 
-local wordBox = Instance.new("TextBox")
-wordBox.Size = UDim2.new(0.64, 0, 0, 25)
-wordBox.Position = UDim2.new(0.03, 0, 0, 5)
-wordBox.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-wordBox.BackgroundTransparency = 0.45
-wordBox.PlaceholderText = "Type word..."
-wordBox.PlaceholderColor3 = Color3.fromRGB(235, 235, 245)
-wordBox.Text = settings.wordText
-wordBox.TextColor3 = Color3.fromRGB(255, 255, 255)
-wordBox.Font = Enum.Font.GothamBold
-wordBox.TextSize = 11
-wordBox.ClearTextOnFocus = false
-wordBox.Parent = shapesPage
-addCorner(wordBox, 6)
-addStroke(wordBox, Color3.fromRGB(255, 255, 255), 1, 0.2)
-addTextShadow(wordBox)
+do
+    local shapesPage = pages["Shapes"]
+    local wordBox = Instance.new("TextBox")
+    wordBox.Size = UDim2.new(0.64, 0, 0, 25)
+    wordBox.Position = UDim2.new(0.03, 0, 0, 5)
+    wordBox.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+    wordBox.BackgroundTransparency = 0.45
+    wordBox.PlaceholderText = "Type word..."
+    wordBox.PlaceholderColor3 = Color3.fromRGB(235, 235, 245)
+    wordBox.Text = settings.wordText
+    wordBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+    wordBox.Font = Enum.Font.GothamBold
+    wordBox.TextSize = 11
+    wordBox.ClearTextOnFocus = false
+    wordBox.Parent = shapesPage
+    addCorner(wordBox, 6)
+    addStroke(wordBox, Color3.fromRGB(255, 255, 255), 1, 0.2)
+    addTextShadow(wordBox)
 
-makeWhiteBtn(shapesPage, 0.69, 5, 0.28, 25, "Draw Word [✓]", function()
-    settings.wordText = wordBox.Text
-    rebuildWordStrokes()
-    settings.mode = "WordText"
-    if settings.stopped then
-        settings.stopped = false
-        if stopBtn then
-            stopBtn.Text = "Stop All & Collapse Back: [ ]"
-            stopBtn.BackgroundTransparency = 0.6
-        end
-    end
-    updateModeCheckboxes()
-end)
-
-local modeScroll = Instance.new("ScrollingFrame")
-modeScroll.Size = UDim2.new(0.94, 0, 1, -37)
-modeScroll.Position = UDim2.new(0.03, 0, 0, 34)
-modeScroll.BackgroundTransparency = 1
-modeScroll.BorderSizePixel = 0
-modeScroll.ScrollBarThickness = 3
-modeScroll.ScrollBarImageColor3 = Color3.fromRGB(255, 255, 255)
-modeScroll.CanvasSize = UDim2.new(0, 0, 0, math.ceil(#modes / 2) * 28)
-modeScroll.Parent = shapesPage
-
-for idx, modeName in ipairs(modes) do
-    local col = (idx - 1) % 2
-    local row = math.floor((idx - 1) / 2)
-    local xPos = col * 0.505
-    local yPos = row * 28
-    local display = modeLabels[modeName] or modeName
-
-    local mBtn = makeWhiteBtn(modeScroll, xPos, yPos, 0.485, 24, display .. ": [ ]", function()
-        settings.mode = modeName
-        if modeName == "DragonTail" then
-            resetTailChain()
-        elseif modeName == "WordText" then
-            settings.wordText = wordBox.Text
-            rebuildWordStrokes()
-        end
+    makeWhiteBtn(shapesPage, 0.69, 5, 0.28, 25, "Draw Word [✓]", function()
+        settings.wordText = wordBox.Text
+        rebuildWordStrokes()
+        settings.mode = "WordText"
         if settings.stopped then
             settings.stopped = false
             if stopBtn then
@@ -956,200 +924,241 @@ for idx, modeName in ipairs(modes) do
         end
         updateModeCheckboxes()
     end)
-    modeButtons[modeName] = mBtn
+
+    local modeScroll = Instance.new("ScrollingFrame")
+    modeScroll.Size = UDim2.new(0.94, 0, 1, -37)
+    modeScroll.Position = UDim2.new(0.03, 0, 0, 34)
+    modeScroll.BackgroundTransparency = 1
+    modeScroll.BorderSizePixel = 0
+    modeScroll.ScrollBarThickness = 3
+    modeScroll.ScrollBarImageColor3 = Color3.fromRGB(255, 255, 255)
+    modeScroll.CanvasSize = UDim2.new(0, 0, 0, math.ceil(#modes / 2) * 28)
+    modeScroll.Parent = shapesPage
+
+    for idx, modeName in ipairs(modes) do
+        local col = (idx - 1) % 2
+        local row = math.floor((idx - 1) / 2)
+        local xPos = col * 0.505
+        local yPos = row * 28
+        local display = modeLabels[modeName] or modeName
+
+        local mBtn = makeWhiteBtn(modeScroll, xPos, yPos, 0.485, 24, display .. ": [ ]", function()
+            settings.mode = modeName
+            if modeName == "DragonTail" then
+                resetTailChain()
+            elseif modeName == "WordText" then
+                settings.wordText = wordBox.Text
+                rebuildWordStrokes()
+            end
+            if settings.stopped then
+                settings.stopped = false
+                if stopBtn then
+                    stopBtn.Text = "Stop All & Collapse Back: [ ]"
+                    stopBtn.BackgroundTransparency = 0.6
+                end
+            end
+            updateModeCheckboxes()
+        end)
+        modeButtons[modeName] = mBtn
+    end
 end
 -- ==========================================
 -- KITTYUI BY LUCY_817232 (PART 12 / 14)
 -- ==========================================
-local playerPage = pages["Player"]
-local savedClothes = {}
-local nakedEnabled = false
-
-local function toggleNakedMode(enabled)
-    nakedEnabled = enabled
-    if not char then return end
-    if enabled then
-        savedClothes = {}
-        for _, item in ipairs(char:GetChildren()) do
-            if item:IsA("Shirt") or item:IsA("Pants") or item:IsA("ShirtGraphic") then
-                table.insert(savedClothes, item)
-                item.Parent = nil
-            end
-        end
-    else
-        for _, item in ipairs(savedClothes) do
-            if item then
-                pcall(function()
-                    item.Parent = char
-                end)
-            end
-        end
-        savedClothes = {}
-    end
-end
-
 local flyBV, flyBG
-local function setFlyState(enabled)
-    settings.flyEnabled = enabled
-    local hum = char and char:FindFirstChildOfClass("Humanoid")
-    if enabled and hrp then
-        if flyBV then flyBV:Destroy() end
-        if flyBG then flyBG:Destroy() end
-        flyBV = Instance.new("BodyVelocity")
-        flyBV.MaxForce = Vector3.new(9e9, 9e9, 9e9)
-        flyBV.Velocity = Vector3.zero
-        flyBV.Parent = hrp
+do
+    local playerPage = pages["Player"]
+    local savedClothes = {}
+    local nakedEnabled = false
 
-        flyBG = Instance.new("BodyGyro")
-        flyBG.MaxTorque = Vector3.new(9e9, 9e9, 9e9)
-        flyBG.P = 9e4
-        flyBG.CFrame = hrp.CFrame
-        flyBG.Parent = hrp
-        if hum then hum.PlatformStand = true end
-    else
-        if flyBV then flyBV:Destroy() flyBV = nil end
-        if flyBG then flyBG:Destroy() flyBG = nil end
-        if hum then hum.PlatformStand = false end
-    end
-end
-
-local function setSwimState(enabled)
-    settings.swimEnabled = enabled
-    local hum = char and char:FindFirstChildOfClass("Humanoid")
-    if not hum then return end
-    if enabled then
-        hum:SetStateEnabled(Enum.HumanoidStateType.GettingUp, false)
-        hum:ChangeState(Enum.HumanoidStateType.Swimming)
-    else
-        hum:SetStateEnabled(Enum.HumanoidStateType.GettingUp, true)
-        hum:ChangeState(Enum.HumanoidStateType.Freefall)
-    end
-end
-
-UserInputService.JumpRequest:Connect(function()
-    if settings.infJumpEnabled and char then
-        local hum = char:FindFirstChildOfClass("Humanoid")
-        if hum then
-            hum:ChangeState(Enum.HumanoidStateType.Jumping)
+    local function toggleNakedMode(enabled)
+        nakedEnabled = enabled
+        if not char then return end
+        if enabled then
+            savedClothes = {}
+            for _, item in ipairs(char:GetChildren()) do
+                if item:IsA("Shirt") or item:IsA("Pants") or item:IsA("ShirtGraphic") then
+                    table.insert(savedClothes, item)
+                    item.Parent = nil
+                end
+            end
+        else
+            for _, item in ipairs(savedClothes) do
+                if item then
+                    pcall(function()
+                        item.Parent = char
+                    end)
+                end
+            end
+            savedClothes = {}
         end
     end
-end)
 
-makeSlider(0.03, 4, 0.45, "Walk Speed", 0, 150, 16, 1, true, function(v)
-    settings.walkSpeed = v
-    local hum = char and char:FindFirstChildOfClass("Humanoid")
-    if hum then hum.WalkSpeed = v end
-end, playerPage)
+    local function setFlyState(enabled)
+        settings.flyEnabled = enabled
+        local hum = char and char:FindFirstChildOfClass("Humanoid")
+        if enabled and hrp then
+            if flyBV then flyBV:Destroy() end
+            if flyBG then flyBG:Destroy() end
+            flyBV = Instance.new("BodyVelocity")
+            flyBV.MaxForce = Vector3.new(9e9, 9e9, 9e9)
+            flyBV.Velocity = Vector3.zero
+            flyBV.Parent = hrp
 
-makeSlider(0.52, 4, 0.45, "Jump Boost", 0, 200, 50, 1, true, function(v)
-    settings.jumpPower = v
-    local hum = char and char:FindFirstChildOfClass("Humanoid")
-    if hum then
-        hum.UseJumpPower = true
-        hum.JumpPower = v
+            flyBG = Instance.new("BodyGyro")
+            flyBG.MaxTorque = Vector3.new(9e9, 9e9, 9e9)
+            flyBG.P = 9e4
+            flyBG.CFrame = hrp.CFrame
+            flyBG.Parent = hrp
+            if hum then hum.PlatformStand = true end
+        else
+            if flyBV then flyBV:Destroy() flyBV = nil end
+            if flyBG then flyBG:Destroy() flyBG = nil end
+            if hum then hum.PlatformStand = false end
+        end
     end
-end, playerPage)
 
-makeSlider(0.03, 38, 0.94, "Fly Speed", 5, 150, 40, 1, true, function(v)
-    settings.flySpeed = v
-end, playerPage)
+    local function setSwimState(enabled)
+        settings.swimEnabled = enabled
+        local hum = char and char:FindFirstChildOfClass("Humanoid")
+        if not hum then return end
+        if enabled then
+            hum:SetStateEnabled(Enum.HumanoidStateType.GettingUp, false)
+            hum:ChangeState(Enum.HumanoidStateType.Swimming)
+        else
+            hum:SetStateEnabled(Enum.HumanoidStateType.GettingUp, true)
+            hum:ChangeState(Enum.HumanoidStateType.Freefall)
+        end
+    end
 
-makeWhiteBtn(playerPage, 0.03, 76, 0.45, 26, "Fly: [ ]", function(b)
-    setFlyState(not settings.flyEnabled)
-    b.Text = settings.flyEnabled and "Fly: [✓]" or "Fly: [ ]"
-    b.BackgroundTransparency = settings.flyEnabled and 0.25 or 0.68
-end)
+    UserInputService.JumpRequest:Connect(function()
+        if settings.infJumpEnabled and char then
+            local hum = char:FindFirstChildOfClass("Humanoid")
+            if hum then
+                hum:ChangeState(Enum.HumanoidStateType.Jumping)
+            end
+        end
+    end)
 
-makeWhiteBtn(playerPage, 0.52, 76, 0.45, 26, "Force Swim: [ ]", function(b)
-    setSwimState(not settings.swimEnabled)
-    b.Text = settings.swimEnabled and "Force Swim: [✓]" or "Force Swim: [ ]"
-    b.BackgroundTransparency = settings.swimEnabled and 0.25 or 0.68
-end)
+    makeSlider(0.03, 4, 0.45, "Walk Speed", 0, 150, 16, 1, true, function(v)
+        settings.walkSpeed = v
+        local hum = char and char:FindFirstChildOfClass("Humanoid")
+        if hum then hum.WalkSpeed = v end
+    end, playerPage)
 
-makeWhiteBtn(playerPage, 0.03, 108, 0.45, 26, "Noclip: [ ]", function(b)
-    settings.noclipEnabled = not settings.noclipEnabled
-    b.Text = settings.noclipEnabled and "Noclip: [✓]" or "Noclip: [ ]"
-    b.BackgroundTransparency = settings.noclipEnabled and 0.25 or 0.68
-end)
+    makeSlider(0.52, 4, 0.45, "Jump Boost", 0, 200, 50, 1, true, function(v)
+        settings.jumpPower = v
+        local hum = char and char:FindFirstChildOfClass("Humanoid")
+        if hum then
+            hum.UseJumpPower = true
+            hum.JumpPower = v
+        end
+    end, playerPage)
 
-makeWhiteBtn(playerPage, 0.52, 108, 0.45, 26, "Inf Jump: [ ]", function(b)
-    settings.infJumpEnabled = not settings.infJumpEnabled
-    b.Text = settings.infJumpEnabled and "Inf Jump: [✓]" or "Inf Jump: [ ]"
-    b.BackgroundTransparency = settings.infJumpEnabled and 0.25 or 0.68
-end)
+    makeSlider(0.03, 38, 0.94, "Fly Speed", 5, 150, 40, 1, true, function(v)
+        settings.flySpeed = v
+    end, playerPage)
 
-makeWhiteBtn(playerPage, 0.03, 140, 0.94, 28, "Naked Mode: [ ]", function(b)
-    toggleNakedMode(not nakedEnabled)
-    b.Text = nakedEnabled and "Naked Mode: [✓]" or "Naked Mode: [ ]"
-    b.BackgroundTransparency = nakedEnabled and 0.25 or 0.68
-end)
+    makeWhiteBtn(playerPage, 0.03, 76, 0.45, 26, "Fly: [ ]", function(b)
+        setFlyState(not settings.flyEnabled)
+        b.Text = settings.flyEnabled and "Fly: [✓]" or "Fly: [ ]"
+        b.BackgroundTransparency = settings.flyEnabled and 0.25 or 0.68
+    end)
+
+    makeWhiteBtn(playerPage, 0.52, 76, 0.45, 26, "Force Swim: [ ]", function(b)
+        setSwimState(not settings.swimEnabled)
+        b.Text = settings.swimEnabled and "Force Swim: [✓]" or "Force Swim: [ ]"
+        b.BackgroundTransparency = settings.swimEnabled and 0.25 or 0.68
+    end)
+
+    makeWhiteBtn(playerPage, 0.03, 108, 0.45, 26, "Noclip: [ ]", function(b)
+        settings.noclipEnabled = not settings.noclipEnabled
+        b.Text = settings.noclipEnabled and "Noclip: [✓]" or "Noclip: [ ]"
+        b.BackgroundTransparency = settings.noclipEnabled and 0.25 or 0.68
+    end)
+
+    makeWhiteBtn(playerPage, 0.52, 108, 0.45, 26, "Inf Jump: [ ]", function(b)
+        settings.infJumpEnabled = not settings.infJumpEnabled
+        b.Text = settings.infJumpEnabled and "Inf Jump: [✓]" or "Inf Jump: [ ]"
+        b.BackgroundTransparency = settings.infJumpEnabled and 0.25 or 0.68
+    end)
+
+    makeWhiteBtn(playerPage, 0.03, 140, 0.94, 28, "Naked Mode: [ ]", function(b)
+        toggleNakedMode(not nakedEnabled)
+        b.Text = nakedEnabled and "Naked Mode: [✓]" or "Naked Mode: [ ]"
+        b.BackgroundTransparency = nakedEnabled and 0.25 or 0.68
+    end)
+end
 -- ==========================================
 -- KITTYUI BY LUCY_817232 (PART 13 / 14)
 -- ==========================================
-local miscPage = pages["Miscellaneous"]
-local backpackBtn, planetalBtn
+do
+    local miscPage = pages["Miscellaneous"]
+    local backpackBtn, planetalBtn
 
-local function updateUnusedModeButtons()
-    if backpackBtn and planetalBtn then
-        local isPack = (settings.unusedMode == "Backpack")
-        backpackBtn.Text = isPack and "Unused: Backpack [✓]" or "Unused: Backpack [ ]"
-        backpackBtn.BackgroundTransparency = isPack and 0.25 or 0.68
+    local function updateUnusedModeButtons()
+        if backpackBtn and planetalBtn then
+            local isPack = (settings.unusedMode == "Backpack")
+            backpackBtn.Text = isPack and "Unused: Backpack [✓]" or "Unused: Backpack [ ]"
+            backpackBtn.BackgroundTransparency = isPack and 0.25 or 0.68
 
-        planetalBtn.Text = (not isPack) and "Unused: Planetal [✓]" or "Unused: Planetal [ ]"
-        planetalBtn.BackgroundTransparency = (not isPack) and 0.25 or 0.68
+            planetalBtn.Text = (not isPack) and "Unused: Planetal [✓]" or "Unused: Planetal [ ]"
+            planetalBtn.BackgroundTransparency = (not isPack) and 0.25 or 0.68
+        end
     end
+
+    backpackBtn = makeWhiteBtn(miscPage, 0.05, 6, 0.435, 28, "Unused: Backpack [✓]", function()
+        settings.unusedMode = "Backpack"
+        updateUnusedModeButtons()
+    end)
+
+    planetalBtn = makeWhiteBtn(miscPage, 0.515, 6, 0.435, 28, "Unused: Planetal [ ]", function()
+        settings.unusedMode = "Planetal"
+        updateUnusedModeButtons()
+    end)
+
+    makeWhiteBtn(miscPage, 0.05, 40, 0.435, 28, "FE Bypass: [✓]", function(b)
+        settings.feBypass = not settings.feBypass
+        b.Text = settings.feBypass and "FE Bypass: [✓]" or "FE Bypass: [ ]"
+        b.BackgroundTransparency = settings.feBypass and 0.25 or 0.68
+        if settings.feBypass then
+            refreshHats()
+        end
+    end)
+
+    makeWhiteBtn(miscPage, 0.515, 40, 0.435, 28, "Bypass + Spawn 21", function()
+        runFE64Spawn()
+    end)
+
+    stopBtn = makeWhiteBtn(miscPage, 0.05, 74, 0.90, 32, "Stop All & Collapse Back: [ ]", function(b)
+        settings.stopped = not settings.stopped
+        if settings.stopped then
+            b.Text = "Stop All & Collapse Back: [✓]"
+            b.BackgroundTransparency = 0.25
+        else
+            b.Text = "Stop All & Collapse Back: [ ]"
+            b.BackgroundTransparency = 0.6
+            resetTailChain()
+        end
+        updateModeCheckboxes()
+    end)
+
+    local miscInfo = Instance.new("TextLabel")
+    miscInfo.Size = UDim2.new(0.90, 0, 0, 56)
+    miscInfo.Position = UDim2.new(0.05, 0, 0, 112)
+    miscInfo.BackgroundTransparency = 1
+    miscInfo.Text = "FE Bypass moves accessory wrappers into Workspace so all 21 real hats stay active. Tap Bypass + Spawn 21 if any batch was rate-limited."
+    miscInfo.TextColor3 = Color3.fromRGB(255, 255, 255)
+    miscInfo.Font = Enum.Font.Gotham
+    miscInfo.TextSize = 10
+    miscInfo.TextWrapped = true
+    miscInfo.TextYAlignment = Enum.TextYAlignment.Top
+    miscInfo.Parent = miscPage
+    addTextShadow(miscInfo)
+
+    updateUnusedModeButtons()
 end
 
-backpackBtn = makeWhiteBtn(miscPage, 0.05, 6, 0.435, 28, "Unused: Backpack [✓]", function()
-    settings.unusedMode = "Backpack"
-    updateUnusedModeButtons()
-end)
-
-planetalBtn = makeWhiteBtn(miscPage, 0.515, 6, 0.435, 28, "Unused: Planetal [ ]", function()
-    settings.unusedMode = "Planetal"
-    updateUnusedModeButtons()
-end)
-
-makeWhiteBtn(miscPage, 0.05, 40, 0.435, 28, "FE Bypass: [✓]", function(b)
-    settings.feBypass = not settings.feBypass
-    b.Text = settings.feBypass and "FE Bypass: [✓]" or "FE Bypass: [ ]"
-    b.BackgroundTransparency = settings.feBypass and 0.25 or 0.68
-    if settings.feBypass then
-        refreshHats()
-    end
-end)
-
-makeWhiteBtn(miscPage, 0.515, 40, 0.435, 28, "Bypass + Spawn 21", function()
-    runFE64Spawn()
-end)
-
-stopBtn = makeWhiteBtn(miscPage, 0.05, 74, 0.90, 32, "Stop All & Collapse Back: [ ]", function(b)
-    settings.stopped = not settings.stopped
-    if settings.stopped then
-        b.Text = "Stop All & Collapse Back: [✓]"
-        b.BackgroundTransparency = 0.25
-    else
-        b.Text = "Stop All & Collapse Back: [ ]"
-        b.BackgroundTransparency = 0.6
-        resetTailChain()
-    end
-    updateModeCheckboxes()
-end)
-
-local miscInfo = Instance.new("TextLabel")
-miscInfo.Size = UDim2.new(0.90, 0, 0, 56)
-miscInfo.Position = UDim2.new(0.05, 0, 0, 112)
-miscInfo.BackgroundTransparency = 1
-miscInfo.Text = "FE Bypass moves accessory wrappers into Workspace so all 21 real hats stay active. Tap Bypass + Spawn 21 if any batch was rate-limited."
-miscInfo.TextColor3 = Color3.fromRGB(255, 255, 255)
-miscInfo.Font = Enum.Font.Gotham
-miscInfo.TextSize = 10
-miscInfo.TextWrapped = true
-miscInfo.TextYAlignment = Enum.TextYAlignment.Top
-miscInfo.Parent = miscPage
-addTextShadow(miscInfo)
-
-updateUnusedModeButtons()
 updateModeCheckboxes()
 refreshHats()
 
